@@ -6,6 +6,8 @@
 * Zeynep Sermin İşler 202211034
 * Şevval Kaymazlı 202211039
 * Ulya Alpat 202111063
+***
+
 
 # Advisor
 Dr.Instr.Serdar Arslan
