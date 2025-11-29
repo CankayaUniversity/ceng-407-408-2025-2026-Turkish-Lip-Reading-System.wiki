@@ -78,9 +78,7 @@ used as an effective silent communication method [6, 7].
 ## 2.3 Challenges in Lip Reading 
 ### 2.3.1 Speaker Variability 
 Individual differences such as facial structure, speaking style, and speaking speed reduce 
-the generalization ability of VSR models. Research clearly demonstrates that 
-![alt](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/blob/main/images/figure1.png)
-speaker-independent models generally perform worse and require large, diverse datasets 
+the generalization ability of VSR models. Research clearly demonstrates that speaker-independent models generally perform worse and require large, diverse datasets 
 [12]. 
 
 ### 2.3.2 Environmental Factors 
@@ -94,6 +92,7 @@ and language model integration are frequently used methods [13].
 # 3. Visual Speech Recognition Techniques 
 Visual speech recognition (VSR) systems for lip reading typically differ by the type of 
 visual signal they extract and how they feed that signal to temporal models. 
+![alt](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/blob/main/images/figure1.png)
 Figure 1. Visual Speech Recognition pipeline, adapted from [1]. 
 ## 3.1 Feature Extraction Methods 
 In VSR systems, the choice of feature extraction strongly affects recognition 
