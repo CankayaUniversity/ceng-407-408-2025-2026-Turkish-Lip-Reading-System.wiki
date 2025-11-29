@@ -79,8 +79,10 @@ used as an effective silent communication method [6, 7].
 ### 2.3.1 Speaker Variability 
 Individual differences such as facial structure, speaking style, and speaking speed reduce 
 the generalization ability of VSR models. Research clearly demonstrates that 
+![alt](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/blob/main/images/figure1.png)
 speaker-independent models generally perform worse and require large, diverse datasets 
 [12]. 
+
 ### 2.3.2 Environmental Factors 
 Light changes, face occlusion, camera angle, and video quality affect the visibility of the lip 
 region, making feature extraction difficult. Therefore, robust preprocessing steps and 
