@@ -96,54 +96,54 @@ Figure 1. Visual Speech Recognition pipeline, adapted from [1].
 ## 3.1 Feature Extraction Methods 
 In VSR systems, the choice of feature extraction strongly affects recognition 
 accuracy, robustness, and computational cost. There are two kinds of extraction methods: 
-1. Traditional Methods 
-● Appearance-Based Features 
-● Geometric-Based Features 
-2. Deep Learning Based Methods 
-● Convolutional Neural Networks (CNNs) 
-● Recurrent Neural Networks (RNNs) 
-● Transfer Learning and Pre-trained Models 
-3.1.1 Traditional Methods 
+### 1. Traditional Methods 
+* Appearance-Based Features 
+* Geometric-Based Features 
+### 2. Deep Learning Based Methods 
+* Convolutional Neural Networks (CNNs) 
+* Recurrent Neural Networks (RNNs) 
+* Transfer Learning and Pre-trained Models 
+### 3.1.1 Traditional Methods 
 Features relying on visual appearance utilize the raw pixel values or mathematically 
 transformed versions of the mouth area. They are generally simple to implement and excel 
 at recording the full spectrum of visual cues. 
 Appearance-Based Features: 
-● Pixel Intensity Features: Uses the basic color and brightness of the lip region. It's 
+* **Pixel Intensity Features:** Uses the basic color and brightness of the lip region. It's 
 simple but highly sensitive to noise and poor lighting. Techniques like PCA are often 
 used to clean and reduce the data. 
-● Discrete Cosine Transform (DCT): Converts the image into frequency parts. It 
+* **Discrete Cosine Transform (DCT):** Converts the image into frequency parts. It 
 keeps only the low-frequency parts that define the overall shape and structure, 
 helping to filter out unwanted noise. 
-● Gabor Filters: Uses multiple filters to capture detailed texture and edges at various 
+* **Gabor Filters:** Uses multiple filters to capture detailed texture and edges at various 
 angles and sizes. It is very effective at spotting subtle, dynamic changes in the lip 
 area. 
-● Local Binary Patterns (LBP): An efficient way to describe the texture of the lips by 
+* **Local Binary Patterns (LBP):** An efficient way to describe the texture of the lips by 
 comparing neighboring pixels. Because it is unaffected by general changes in 
 brightness, it is robust against variations in illumination. 
 Geometric- Based Features:  
-● Active Appearance Models (AAMs): These are statistical models that combine both 
+* **Active Appearance Models (AAMs):** These are statistical models that combine both 
 the shape (geometry) and texture (appearance) of the mouth. They are used to 
 accurately track and extract these two types of features together. 
-● Landmark-Based Features: Features are defined by identifying specific points 
+* **Landmark-Based Features:** Features are defined by identifying specific points 
 (landmarks) on the face or mouth, such as the corners. The distances and angles 
 between these points are used as the primary measurements.These methods are 
 preferred when efficiency and stability matter more than fine-grained detail. 
-3.1.2 Deep Learning Based Methods 
-Convolutional Neural Networks (CNNs): They can extract spatial features (even temporal 
+### 3.1.2 Deep Learning Based Methods 
+* **Convolutional Neural Networks (CNNs):** They can extract spatial features (even temporal 
 features via 3D CNN models) from the input video frames. By applying convolutional filters, 
 the network captures local patterns such as the curvature of the lips, the visibility of the 
 tongue, and teeth positioning. 
-Recurrent Neural Networks (RNNs): They are able to process sequential data and they 
+* **Recurrent Neural Networks (RNNs):** They are able to process sequential data and they 
 have memory to keep the previous time steps, which is essential for modeling the temporal 
 evolution of speech.  
-Transfer Learning and Pre-trained Models: Training models from scratch require massive 
+* **Transfer Learning and Pre-trained Models:** Training models from scratch require massive 
 labeled datasets. These models can significantly reduce computational costs such as 
 resources, training time and data, also they can accelerate the training process. [14] 
 Hybrid Approaches 
 Many recent works combine landmarks, appearance, and motion to exploit complementary 
 strengths. This fusion improves robustness across speakers and recording conditions, 
 though at the cost of a more complex pipeline. 
-3.2 Model Architectures 
+## 3.2 Model Architectures 
 In VSR systems, the choice of model architecture is crucial for capturing the complex 
 spatiotemporal characteristics of lip reading. There are various deep learning architectures, 
 for instance Convolutional Neural Networks, Recurrent Neural Networks, Transformer-based 
@@ -152,7 +152,7 @@ at extracting visual features, RNNs resolve temporal sequentiality, Transformers
 long-range contextual dependencies, hybrid architectures that combine these approaches 
 have demonstrated superior performance by leveraging the benefits of multiple models 
 simultaneously.   
-3.2.1 Convolutional Neural Networks 
+### 3.2.1 Convolutional Neural Networks 
 Convolutional Neural Networks (CNNs) are usually used to extract visual features 
 from the detected lip region. Although 2D CNNs are computationally efficient, they are 
 limited to extracting spatial features and cannot capture the temporal dynamics, which are 
@@ -161,29 +161,30 @@ Tzimiropoulos [15] shows that treating frames in isolation fails to capture the 
 temporal dynamics, which they initially utilized 2D CNNs to process frames. In contrast, 3D 
 CNNs can process both the temporal and spatial dimensions. Therefore, they can capture 
 dynamic patterns of visual speech. [16] 
-3.2.2 Recurrent Neural Networks (RNN / LSTM / GRU) 
+### 3.2.2 Recurrent Neural Networks (RNN / LSTM / GRU) 
 RNNs model temporal dependencies in sequences of lip movements. Each frame represents 
-a time step, and the RNN learns the progression of shapes/motions over time. 
+a time step, and the RNN learns the progression of shapes/motions over time.
+ 
 Variants: 
-● LSTM (Long Short-Term Memory): Captures long-range dependencies and 
+* **LSTM (Long Short-Term Memory):** Captures long-range dependencies and 
 reduces vanishing gradient problems. 
-● GRU (Gated Recurrent Unit): GRU is similar to LSTM but with fewer parameters 
+* **GRU (Gated Recurrent Unit):** GRU is similar to LSTM but with fewer parameters 
 and faster training. 
-3.2.3 Transformer-Based Models 
+### 3.2.3 Transformer-Based Models 
 Transformers handle long-term temporal dependencies efficiently using attention 
 mechanisms. They can model global context better than RNNs. It is  parallelizable, better at 
 modeling longer sequences and robusting noise.  
-Pipeline: 
+
+**Pipeline:**
 1. CNN extracts per-frame features. 
-2. Features are fed to a Transformer encoder (sometimes encoder-decoder for 
-sequence-to-sequence tasks). 
+2. Features are fed to a Transformer encoder (sometimes encoder-decoder for sequence-to-sequence tasks). 
 3. Output predicts phonemes, words, or sentences. 
-3.2.4 Hybrid Deep Learning Architectures 
+### 3.2.4 Hybrid Deep Learning Architectures 
 Concept of Hybrid Deep Learning Architectures is that it combines CNNs for spatial features 
 and RNNs/Transformers for temporal modeling. Some models also integrate attention 
 mechanisms or 3D CNNs for spatiotemporal features. For example: 
-● CNN + LSTM: CNN extracts frame features, LSTM models time sequence. 
-● 3D CNN + Transformer: 3D CNNs capture both space and short-term temporal 
+* CNN + LSTM: CNN extracts frame features, LSTM models time sequence. 
+* 3D CNN + Transformer: 3D CNNs capture both space and short-term temporal 
 dynamics; Transformers capture longer-term dependencies. 
 We are going to use a hybrid model to increase the performance of our model. 
 4. Turkish Lip Reading 
