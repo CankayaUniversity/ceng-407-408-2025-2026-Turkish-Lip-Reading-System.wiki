@@ -57,43 +57,43 @@ recognition based on sound [5, 7]. Nevertheless, VSR stands out as an important
 complementary method, especially in noisy or acoustically complex environments [5, 8]. 
 Recent studies show that deep learning models can effectively capture the detailed spatial 
 and temporal features of lip movements [2, 3, 4, 8, 9]. 
-## **2.1 What is Lip Reading? **
+## 2.1 What is Lip Reading? 
 Lip reading is the process of automatically interpreting speech using visual features 
 extracted from the lips, tongue, and surrounding facial areas [1, 7, 8]. This task requires 
 modeling both the instantaneous positions in the image and the changes over time 
 simultaneously [3, 4, 8, 9]. This difficulty is frequently mentioned in the VSR literature. 
 End-to-end models such as LipNet, LRS2, and LRS3 have provided strong reference points 
 and highlighted the importance of spatio-temporal integrated modeling [2, 3, 4, 8]. 
-## **2.2 The Importance of Visual Speech Recognition **
-### **1. Noise Resistance:** 
+## 2.2 The Importance of Visual Speech Recognition 
+### 1. Noise Resistance:
 Visual cues enhance recognition performance by providing additional information 
 when sound quality is poor [5, 8]. Therefore, VSR is an important part of multimedia 
 systems 
-### **2. Accessibility: **
+# 2. Accessibility: 
 VSR technologies provide important support to hearing-impaired individuals and can 
 be widely used in healthcare, education, and assistive communication systems [1, 6]. 
-### **3. Silent and Secure Communication: **
+# 3. Silent and Secure Communication: 
 In environments where voice recording is not possible or preferred, lip reading can be 
 used as an effective silent communication method [6, 7]. 
-2.3 Challenges in Lip Reading 
-2.3.1 Speaker Variability 
+## 2.3 Challenges in Lip Reading 
+### 2.3.1 Speaker Variability 
 Individual differences such as facial structure, speaking style, and speaking speed reduce 
 the generalization ability of VSR models. Research clearly demonstrates that 
 speaker-independent models generally perform worse and require large, diverse datasets 
 [12]. 
-2.3.2 Environmental Factors 
+### 2.3.2 Environmental Factors 
 Light changes, face occlusion, camera angle, and video quality affect the visibility of the lip 
 region, making feature extraction difficult. Therefore, robust preprocessing steps and 
 comprehensive data augmentation techniques are commonly used [12]. 
-2.3.3 Vowel Ambiguity 
+### 2.3.3 Vowel Ambiguity 
 Many phonemes are visually very similar (e.g., /p-b-m/). This limits the discrimination power 
 of models relying solely on visual information. To mitigate this, time-series-based modeling 
 and language model integration are frequently used methods [13]. 
-3. Visual Speech Recognition Techniques 
+# 3. Visual Speech Recognition Techniques 
 Visual speech recognition (VSR) systems for lip reading typically differ by the type of 
 visual signal they extract and how they feed that signal to temporal models. 
 Figure 1. Visual Speech Recognition pipeline, adapted from [1]. 
-3.1 Feature Extraction Methods 
+## 3.1 Feature Extraction Methods 
 In VSR systems, the choice of feature extraction strongly affects recognition 
 accuracy, robustness, and computational cost. There are two kinds of extraction methods: 
 1. Traditional Methods 
