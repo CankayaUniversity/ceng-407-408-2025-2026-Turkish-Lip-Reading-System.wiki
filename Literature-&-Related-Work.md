@@ -65,14 +65,17 @@ simultaneously [3, 4, 8, 9]. This difficulty is frequently mentioned in the VSR 
 End-to-end models such as LipNet, LRS2, and LRS3 have provided strong reference points 
 and highlighted the importance of spatio-temporal integrated modeling [2, 3, 4, 8]. 
 ## 2.2 The Importance of Visual Speech Recognition 
-### 1. Noise Resistance:
+
+1. **Noise Resistance:**
 Visual cues enhance recognition performance by providing additional information 
 when sound quality is poor [5, 8]. Therefore, VSR is an important part of multimedia 
 systems 
-# 2. Accessibility: 
+
+2. **Accessibility:**
 VSR technologies provide important support to hearing-impaired individuals and can 
 be widely used in healthcare, education, and assistive communication systems [1, 6]. 
-# 3. Silent and Secure Communication: 
+
+1. **Silent and Secure Communication:**
 In environments where voice recording is not possible or preferred, lip reading can be 
 used as an effective silent communication method [6, 7]. 
 ## 2.3 Challenges in Lip Reading 
@@ -212,7 +215,7 @@ Berkol, and Hamit Erdem[19] worked on visual Turkish data. This situation reveal
 biggest obstacle in developing ALR systems for Turkish is still the lack of publicly available 
 and extensive data sets. 
 
-## 4.1.1 Vowel Harmony 
+### 4.1.1 Vowel Harmony 
 The Turkish Sound Harmony rule is the fundamental phonological mechanism that 
 causes Visual Ambiguity (Viseme Ambiguity), the most critical challenge for Automatic Lip 
 Reading (ALR) systems. This rule makes the lip and mouth positions of words with different 
@@ -227,7 +230,7 @@ than word recognition success (84.5%) proves that the difficulty arising from So
 Assimilations can only be overcome by using temporal context (temporal information). This 
 situation directs ALR systems towards temporal models such as BGRU and Bi-LSTM. 
 
-## 4.1.2 Rich Morphology 
+### 4.1.2 Rich Morphology 
 The agglutinative and rich morphology structure of Turkish poses one of the greatest 
 dynamic challenges that Automatic Lip Reading (ALR) systems must overcome. This 
 structure allows for the derivation of numerous inflected forms from a single word root, 
@@ -248,7 +251,7 @@ Furthermore, phonological events such as liaison, as mentioned by Hasan Atila an
 As a result, Rich Morphology requires ALR systems to correctly classify not only a single 
 word, but also a highly variable temporal flow. 
 
-## 4.1.3 Viseme Challenges Specific to Turkish 
+### 4.1.3 Viseme Challenges Specific to Turkish 
 Some studies conducted on Turkish, such as “Lip Reading Using CNN for Turkish 
 Numbers,” have used CNN-based single-frame models on limited word sets. However, these 
 studies have not taken into account viseme similarities caused by phonological rules in 
@@ -277,7 +280,7 @@ study compared to word recognition success confirms that the solution to this st
 viseme problem lies in shifting focus from individual lip shapes to temporal context and 
 sequence information between words. 
 
-# 4.2 Existing Turkish Lip Reading Datasets 
+## 4.2 Existing Turkish Lip Reading Datasets 
 The biggest structural obstacle facing Turkish lip-reading research is the lack of 
 extensive, standardized, and publicly available data sets compared to other languages. The 
 four studies analyzed have either created specialized and limited datasets or expanded 
@@ -306,7 +309,7 @@ data:
 Despite all these efforts, the datasets in all four analyzed studies are still limited, specialized, and small in size compared to the large-scale and standardized resources required for ALR systems to reach their full potential. This is a common and ongoing 
 fundamental constraint in Turkish ALR research. 
 
-# 4.3 Related Works 
+## 4.3 Related Works 
 
 The Turkish Automatic Lip Reading (ALR) literature reflects various methods and 
 architectures developed to address the structural challenges of the language, despite limited 
