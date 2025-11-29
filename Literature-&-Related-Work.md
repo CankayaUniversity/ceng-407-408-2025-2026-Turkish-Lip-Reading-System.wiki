@@ -1,4 +1,4 @@
-# **Abstract **
+# Abstract
 Visual Speech Recognition (VSR), or lipreading, is a significant branch of artificial 
 intelligence research that uses visual cues to understand speech. It serves as an important 
 augmentative communication tool when audio is unavailable or unreliable and forms the 
@@ -14,7 +14,7 @@ phoneme-viseme mappings. This study proposes a Turkish lipreading system incorpo
 modern deep learning methods specifically designed for the grammatical structure of Turkish 
 to advance multilingual VSR research and support accessibility applications. 
 
-# ** Öz **
+# Öz 
 Görsel Konuşma Tanıma (VSR) ya da dudak okuma, konuşmaları anlamak için görsel 
 işaretleri kullanan yapay zeka araştırmasının önemli bir dalıdır. Sesin mevcut olmadığı ya da 
 güvenilmez olduğu durumlarda önemli bir destekleyici iletişim aracı olarak işlev görür ve 
@@ -30,7 +30,7 @@ ilerletmek ve erişilebilirlik uygulamalarını desteklemek amacıyla, Türkçen
 yapısına özel olarak tasarlanmış modern derin öğrenme yöntemlerini içeren bir Türkçe 
 dudak okuma sistemi önermektedir. 
 
-# ** 1. Introduction **
+# 1. Introduction 
 Visual Speech Recognition (VSR) is a technology that enables understanding spoken 
 language by observing only lip and facial movements [1, 8]. In recent years, it has become 
 an important research topic in the fields of artificial intelligence and speech processing [8]. 
@@ -50,7 +50,7 @@ This study aims to propose a Turkish lip-reading system using modern deep learni
 methods suitable for the linguistic characteristics of Turkish. Thus, it is intended to contribute 
 to accessibility applications and support multilingual VSR research. 
 
-# **2. Lip Reading **
+# 2. Lip Reading
 Lip reading relies solely on visual information obtained from lip and mouth 
 movements [1, 5, 6, 7, 8]. Therefore, it is a more limited task compared to speech 
 recognition based on sound [5, 7]. Nevertheless, VSR stands out as an important 
