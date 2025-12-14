@@ -33,7 +33,7 @@ Two main stages are applied to make raw video data suitable for training the lip
 ###  3.1. Visual Preprocessing-Video to Frame:
 ********Frame Extraction:******** Videos are converted into sequential images (frames) at a fixed frame rate.
 
-Face & Lip Detection: In each frame, the speaker's face is located using face detection algorithms. Then, the lip region is cropped to a standardized size based on the determined pixel dimensions. This cropping process allows the model to focus solely on lip movements and reduces spatial noise.
+**Face & Lip Detection:** In each frame, the speaker's face is located using face detection algorithms. Then, the lip region is cropped to a standardized size based on the determined pixel dimensions. This cropping process allows the model to focus solely on lip movements and reduces spatial noise.
 
 **Normalization:** The cropped lip images are converted to grayscale, and the pixel values are normalized to facilitate model training.
 ### 3.2. Automatic Labeling (Speech-to-Text Conversion) Rationale:
