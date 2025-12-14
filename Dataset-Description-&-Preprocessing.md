@@ -62,6 +62,7 @@ It analyzes the temporal features coming from the 3D CNN and learns the long-ter
 **Temporal Modeling:** Both LSTM and GRU are designed to model the sequential structure of speech, enabling them to predict the meaning of a movement (e.g., a vowel) based on preceding movements and context.
 
 **Managing Long-Term Dependencies:** Both LSTM (Long Short-Term Memory) and GRU (Gated Recurrent Unit) architectures effectively learn dependencies between meaningful movements in long speech sequences by solving the vanishing gradient problem experienced in standard RNNs.
+
 This combination brings together a front end (3D CNN) that deeply processes visual data and a back end (LSTM/GRU) that powerfully models temporal sequences, creating a high-performance and understandable foundation for the Turkish lip reading project.
 
 <img width="704" height="403" alt="image" src="https://github.com/user-attachments/assets/f23638d5-280e-4616-9f06-ca6e2145721a" />
