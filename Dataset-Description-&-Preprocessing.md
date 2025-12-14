@@ -27,7 +27,7 @@ In this project, video content obtained from the YouTube platform is used to cre
 * Language: Turkish
 * Content: News, interviews, educational content
 Storage: The raw video files, extracted frames, and transcripts of the dataset are stored on cloud system to ensure high accessibility and scalability.
-``
+
 ## 3. Preprocessing and Labeling:
 Two main stages are applied to make raw video data suitable for training the lip-reading model: Visual Preprocessing and Automatic Labeling.
 ###  3.1. Visual Preprocessing-Video to Frame:
