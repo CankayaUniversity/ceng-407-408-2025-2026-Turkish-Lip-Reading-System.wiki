@@ -27,7 +27,17 @@ In this project, video content obtained from the YouTube platform is used to cre
 * Language: Turkish
 * Content: News, interviews, educational content
 Storage: The raw video files, extracted frames, and transcripts of the dataset are stored on cloud system to ensure high accessibility and scalability.
+``
+## 3. Preprocessing and Labeling:
+Two main stages are applied to make raw video data suitable for training the lip-reading model: Visual Preprocessing and Automatic Labeling.
+###  3.1. Visual Preprocessing-Video to Frame:
+********Frame Extraction:******** Videos are converted into sequential images (frames) at a fixed frame rate.
 
+Face & Lip Detection: In each frame, the speaker's face is located using face detection algorithms. Then, the lip region is cropped to a standardized size based on the determined pixel dimensions. This cropping process allows the model to focus solely on lip movements and reduces spatial noise.
+
+Normalization: The cropped lip images are converted to grayscale, and the pixel values are normalized to facilitate model training.
+### 3.2. Automatic Labeling (Speech-to-Text Conversion) Rationale:
+The biggest challenge in lip-reading projects is obtaining high-quality, time-stamped, and accurate transcripts. Manual labeling is time-consuming and costly. To solve this problem, we will use automatic speech recognition (ASR) tools.
 
 
 
