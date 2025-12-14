@@ -52,6 +52,21 @@ Figure 1: Timestamp Labelling [1]
 
 **Robustness:** It is more resilient than other models to different accents and low audio quality, particularly excelling at accurately transcribing natural, spontaneous speech with background noise found in YouTube videos.
 
+## 5. Selection of the Core Model Architecture and Rationale:
+The core architecture that will perform the lip reading task in our project has been determined as 3D CNN (Visual Front-End) + LSTM / GRU (Sequence Back-End) due to its high accuracy and ability to capture temporal dependencies. [4]
+### 5.1. Visual Front-End: 3D CNN
+By leveraging a 3D Convolutional Neural Network (3D CNN), the model learns temporal and spatial patterns in lip movements, enabling real-time predictions. This project explores the efficacy of a 3D CNN (Front-End) combined with a recurrent sequence model (Back-End) in achieving high-accuracy Turkish Visual ASR from dynamic video sources.[5]
+### 5.2. Sequence Back-End: LSTM / GRU
+It analyzes the temporal features coming from the 3D CNN and learns the long-term dependencies between these features. As a result, it provides the final output that converts visual features into text tokens.
+
+**Temporal Modeling:** Both LSTM and GRU are designed to model the sequential structure of speech, enabling them to predict the meaning of a movement (e.g., a vowel) based on preceding movements and context.
+
+**Managing Long-Term Dependencies:** Both LSTM (Long Short-Term Memory) and GRU (Gated Recurrent Unit) architectures effectively learn dependencies between meaningful movements in long speech sequences by solving the vanishing gradient problem experienced in standard RNNs.
+This combination brings together a front end (3D CNN) that deeply processes visual data and a back end (LSTM/GRU) that powerfully models temporal sequences, creating a high-performance and understandable foundation for the Turkish lip reading project.
+
+<img width="704" height="403" alt="image" src="https://github.com/user-attachments/assets/f23638d5-280e-4616-9f06-ca6e2145721a" />
+
+Figure 2: Data Preprocessing Flowchart
 
 # References
 [1] J. Baker, “The GRID Audiovisual Sentence Corpus,” University of Sheffield, 18 March 2013. [Online]. Available: https://spandh.dcs.shef.ac.uk/gridcorpus/. [Accessed 12 December 2025]. 
@@ -59,3 +74,7 @@ Figure 1: Timestamp Labelling [1]
 [2] J. S. Chung and A. Zisserman, “Lip Reading in the Wild,” Asian Conference on Computer Vision, 2016. [Accessed 12 December 2025]. 
 
 [3] “OpenAI Whisper,” GitHub, [Online]. Available: https://github.com/openai/whisper. [Accessed 12 December 2025].
+
+[4] jlw20155136, “Lip-reading-by-CNN-and-LSTM-architecture,” GitHub, [Online]. Available: https://github.com/ljw20155136/Lip-reading-by-CNN-and-LSTM-architecture [Accessed 12 December 2025].
+
+[5] bryson32,  “DeepLearning-LipReader,” GitHub, [Online]. Available: https://github.com/bryson32/DeepLearning-LipReader [Accessed 12 December 2025].
