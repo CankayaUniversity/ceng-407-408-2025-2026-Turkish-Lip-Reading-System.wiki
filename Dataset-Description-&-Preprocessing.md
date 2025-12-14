@@ -40,9 +40,22 @@ Two main stages are applied to make raw video data suitable for training the lip
 The biggest challenge in lip-reading projects is obtaining high-quality, time-stamped, and accurate transcripts. Manual labeling is time-consuming and costly. To solve this problem, we will use automatic speech recognition (ASR) tools.
 
 
+## 4. Model Selection: OpenAI Whisper Large-v3 / v3.1
+###  4.1.  Whisper: 
+Whisper is a general-purpose speech recognition model. It is trained on a large dataset of diverse audio and is also a multitasking model that can perform multilingual speech recognition, speech translation, and language identification. [3]
+
+**Timestamp Support:** whisper-timestamped is an extension of the openai-whisper Python package and is meant to be compatible with any version of openai-whisper. We chose it because it provides the highest accuracy rate in automatically matching which word was spoken at which second of the video by looking at the start and end times.
+
+<img width="279" height="255" alt="image" src="https://github.com/user-attachments/assets/96745c0c-4238-4bec-80d4-065dbf555d57" />
+
+Figure 1: Timestamp Labelling [1]
+
+**Robustness:** It is more resilient than other models to different accents and low audio quality, particularly excelling at accurately transcribing natural, spontaneous speech with background noise found in YouTube videos.
 
 
 # References
 [1] J. Baker, “The GRID Audiovisual Sentence Corpus,” University of Sheffield, 18 March 2013. [Online]. Available: https://spandh.dcs.shef.ac.uk/gridcorpus/. [Accessed 12 December 2025]. 
 
 [2] J. S. Chung and A. Zisserman, “Lip Reading in the Wild,” Asian Conference on Computer Vision, 2016. [Accessed 12 December 2025]. 
+
+[3] “OpenAI Whisper,” GitHub, [Online]. Available: https://github.com/openai/whisper. [Accessed 12 December 2025].
