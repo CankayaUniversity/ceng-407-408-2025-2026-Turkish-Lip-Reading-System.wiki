@@ -1,0 +1,30 @@
+# 1. Datasets: 
+
+|**Dataset**|**Language**|**Description**|
+|---|--- |---|
+| GRID Corpus [1] | English | Contains audio recordings, video files, and transcriptions of 34000 sentences spoken by 18 male and 16 female speakers. The dataset includes align files for time-aligned annotations, mpg files for video files, wav files for audio recordings. |
+| BBC Lip Reading in the Wild Dataset (LRW) [2] | English | Contains 500 different words (1000 samples per word) spoken by hundreds of different speakers. The videos are sourced from BBC News. |
+| Turkish Dataset | Turkish | Video content will be obtained from the YouTube platform: news, interviews, educational content. |
+
+
+## 1.1 Ethics and Privacy: 
+### 1.1.1. GRID Corpus: 
+The dataset is publicly available for research purposes. 
+### 1.1.2. BBC Lip Reading in the Wild Dataset (LRW): 
+The dataset is used under a formal agreement with the BBC, which the permission is granted for 12 
+months. The dataset is only available for non-commercial, academic research. In this project, the 
+dataset will not be shared with third parties, and used solely for research on visual speech recognition.  
+### 1.1.3. Turkish Dataset: 
+The Turkish dataset will be constructed using video content obtained from official news and 
+educational YouTube channels, which are publicly available. The collected videos will be used only 
+for non-commercial, academic research purposes, and will not be redistributed or shared. During data 
+preprocessing and model training, only the mouth region of the speakers will be extracted and used. 
+This approach reduces privacy risks and prevents the identification of individuals in the videos. 
+
+
+
+
+# References
+[1] J. Baker, “The GRID Audiovisual Sentence Corpus,” University of Sheffield, 18 March 2013. [Online]. Available: https://spandh.dcs.shef.ac.uk/gridcorpus/. [Accessed 12 December 2025]. 
+
+[2] J. S. Chung and A. Zisserman, “Lip Reading in the Wild,” Asian Conference on Computer Vision, 2016. [Accessed 12 December 2025]. 
