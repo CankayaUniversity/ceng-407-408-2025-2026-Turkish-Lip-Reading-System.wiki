@@ -21,6 +21,14 @@ for non-commercial, academic research purposes, and will not be redistributed or
 preprocessing and model training, only the mouth region of the speakers will be extracted and used. 
 This approach reduces privacy risks and prevents the identification of individuals in the videos. 
 
+## 2. Data Set Provision and Description of Turkish Dataset:
+In this project, video content obtained from the YouTube platform is used to create a rich and natural data source for the Turkish spoken language. This approach aims to develop a more robust model that incorporates real-world challenges such as different camera angles, lighting conditions, and speaker diversity, compared to datasets recorded in controlled laboratory environments.
+* Source: YouTube Video Content
+* Language: Turkish
+* Content: News, interviews, educational content
+Storage: The raw video files, extracted frames, and transcripts of the dataset are stored on cloud system to ensure high accessibility and scalability.
+
+
 
 
 
