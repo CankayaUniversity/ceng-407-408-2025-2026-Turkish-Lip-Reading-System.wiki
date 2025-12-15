@@ -1,17 +1,25 @@
-# Description
+# Turkish Lip Reading System
+---
+## Description
+This project aims to design and implement a Turkish Lip Reading System capable of recognizing spoken Turkish words and sentences from video input. The system will utilize deep learning and computer vision techniques to analyze lip movements and translate them into text in real time.
 
- # Team Members
- * Ceren Yetkinler 202111029
-*  Zeynep Özal 202211050
-*  Zeynep Sermin İşler 202211034
-*  Şevval Kaymazlı 202211039
-*  Ulya Alpat 202111063
+This project develops an innovative AI powered lip reading system using advanced lip reading and computer vision technologies for the Turkish language. It contributes to digital innovation and technological infrastructure by creating specialized accessibility tools, also it offers significant benefits to people with hearing impairments.
 
+---
+## Team Members
+|Student Name|Student Number|
+|---|---|
+|Ceren Yetkinler| 202111029|
+|Zeynep Özal| 202211050|
+|Zeynep Sermin İşler| 202211034|
+|Şevval Kaymazlı| 202211039|
+|Ulya Alpat| 202111063|
 
-
-# Advisor
+## Advisor
 Dr.Instr.Serdar Arslan
 
-# Documents
-[Literature Review & Related Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Literature-&-Related-Work)
+---
+## Documents
+* [Literature Review & Related Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Literature-&-Related-Work)
 
+* [Dataset Description & Preprocessing](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Dataset-Description-&-Preprocessing)
