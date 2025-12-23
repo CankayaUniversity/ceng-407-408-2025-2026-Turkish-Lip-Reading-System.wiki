@@ -111,6 +111,30 @@ ability and reduce overfitting. The augmentation methods used include:
 Data augmentation processes were limited so as not to distort the natural structure of lip
 movements.
 
+# 5. Spatio-Temporal Feature Extraction with 3D CNN
+## 5.1 Motivation for Using 3D CNN in Lip Reading
+The fundamental challenge in visual speech recognition (lip reading) problems is that the changes occurring in the lip region during speech contain not only spatial but also temporal information. Analyses based on individual images can represent the instantaneous state of the lip shape, but they cannot sufficiently model the movement continuity that is a distinctive component of speech. Therefore, there has been an increasing trend in the literature towards methods that can capture short-term movement dynamics.
+In this context, 3-dimensional convolutional neural networks (3D CNNs) are widely preferred in lip reading systems because they can handle spatial and temporal dimensions simultaneously. Previous studies have reported that 3D CNN-based structures offer stronger representations than 2D CNN-based models in learning the relationships between consecutive video frames.[5][6]
+## 5.2 Spatio-Temporal Feature Learning with 3D Convolutions
+3D CNNs apply the convolution operation not only across the height and width of the image but also along the time axis. This enables the model to directly learn short-term motion patterns such as opening, closing, rounding, and direction changes in lip movements. It is known that such spatio-temporal representations play a critical role in revealing differences at the viseme level.
+Studies in the literature show that 3D convolutional layers can effectively encode the flow of motion occurring within short time windows, and that these features form a powerful input for subsequent sequential models.[7]
+## 5.3 Input Structure and Temporal Window Design
+In the proposed system, the 3D CNN module takes video clips consisting of sequential frames of fixed length as input. Each clip consists of images belonging to the lip region detected in the preprocessing stage. The input data is represented in a multidimensional tensor structure containing time, height, width, and channel dimensions.
+The temporal window length is determined to cover a meaningful portion of lip movements without creating unnecessary computational load. This approach aims to capture short-term speech dynamics while preserving the model's generalizability.
+
+# 10. Implementation and Evaluation Setup
+## 10.1 Planned Implementation Environment
+This lip reading system to be developed as part of this final project is planned to be implemented using the Python programming language. For the implementation of the deep learning-based model architecture, it is anticipated that a modern deep learning framework (e.g., TensorFlow or PyTorch) widely preferred in the literature will be utilized. Such frameworks provide the modular and flexible development environment required for 3D convolutional neural networks and recurrent neural network-based structures.
+Considering the high computational cost of video-based inputs, the use of GPU-supported hardware is planned during the model training process. This approach is consistent with the practices followed in similar visual speech recognition studies in the literature and aims to keep the model training time at reasonable levels.[5]
+## 10.2 Planned Experimental Setup
+In order to objectively evaluate model performance, the dataset to be used will be divided into training, validation, and test subsets. This data splitting strategy is a widely used approach in the literature to measure the model's generalization ability.
+During the experimental setup phase, it is intended to ensure that speaker-specific visual features do not affect the evaluation results by avoiding the inclusion of samples from the same speaker in different data subsets. It is anticipated that the batch size and number of epochs to be used in the training process will be determined based on the performance on the validation set. Furthermore, regularization strategies such as early stopping are planned to be applied to prevent overfitting.[7]
+## 10.3 Planned Evaluation Metrics
+In evaluating the performance of the system to be developed, it is planned to use quantitative metrics commonly used in the field of visual speech recognition. The accuracy metric will be considered as the primary performance indicator. However, considering that relying solely on the accuracy value may be insufficient, it is also aimed to include error-based metrics in the evaluation.
+In this context, it is planned to use the Word Error Rate (WER) and Character Error Rate (CER) metrics. Particularly due to the agglutinative structure of the Turkish language, it is anticipated that evaluations performed at the character level will reflect model performance in a more detailed manner. These metrics are frequently preferred in the literature for evaluating speech and visual speech recognition systems.
+
+
+
 # References
 [1] C. Sheng et al., “Deep Learning for Visual Speech Analysis: A Survey,” arXiv e-prints, 2024, Art. no. arXiv:2205.10839v2. 
 
@@ -119,3 +143,12 @@ movements.
 [3] A. Kurniawan, S. Suyanto, Syllable-Based Indonesian Lip Reading Model, in: 2020 8th Int Conf Inf Commun Technol ICoICT 2020, 2020. https://doi.org/10.1109/ICOICT49345.2020.9166217. 
 
 [4] Y. Ma and X. Sun, “Spatiotemporal Feature Enhancement for Lip-Reading: A Survey,” Appl. Sci., vol. 15, no. 8, art. no. 4142, Apr. 2025, doi: 10.3390/app15084142.
+
+[5] Y. M. Assael, B. Shillingford, S. Whiteson, and N. de Freitas,
+“LipNet: End-to-End Sentence-Level Lipreading,” arXiv preprint, arXiv:1611.01599, 2016.
+
+[6] J. S. Chung, A. Senior, O. Vinyals, and A. Zisserman,
+“Lip Reading Sentences in the Wild,” Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR), pp. 3444–3453, 2017.
+
+[7] T. Stafylakis and G. Tzimiropoulos,
+“Combining Residual Networks with LSTMs for Lipreading,” Proc. Interspeech 2017, pp. (paper), 2017.
