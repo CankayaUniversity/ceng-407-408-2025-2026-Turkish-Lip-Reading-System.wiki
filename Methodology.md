@@ -142,7 +142,7 @@ The sequential feature vectors produced by the 3D CNN are provided as input to t
 
 As a result, the model can distinguish between utterances that are visually ambiguous at the frame level but separable when temporal context is considered.
 
-##6.2 Handling Variable-Length Sequences
+## 6.2 Handling Variable-Length Sequences
 In natural speech, utterance duration varies significantly due to differences in speaking rate, word length, sentence complexity, and individual articulation styles. This variability is particularly pronounced in Turkish because of its agglutinative structure, which allows long words to be formed by attaching multiple suffixes to a root.
 
 To accommodate this variability, the proposed system supports variable-length input sequences. Video sequences are either padded to a predefined maximum length or processed using masking mechanisms that prevent padded time steps from contributing to the learning process. This ensures that:
@@ -181,6 +181,43 @@ End-to-end training enables:
 
 Previous studies have demonstrated that hybrid architectures combining CNNs and recurrent networks outperform standalone CNN-only or RNN-only models, particularly in sentence-level visual speech recognition tasks. Building on these findings, the proposed 3D CNN–LSTM architecture provides a powerful and flexible solution for modeling the complex visual speech dynamics of the Turkish language.
 
+# 8. Output Design, Loss Function and Optimization
+
+## 8.1 Output Design
+The model's output layer is designed to predict characters letter by letter rather than words as a whole. Since Turkish is an agglutinative language, a word can take many different suffixes (e.g., “gel,” “geliyorum,” “geleceklermiş”). Character-based modeling ensures that the system can correctly predict even word derivatives it has never seen in the training set by combining letters.
+
+To handle mismatches between number of frames and the length of the text, a Connectionist Temporal Classification (CTC) algorithm will be used. CTC is an algorithm used to train deep neural networks in sequential data problems such as speech or handwriting recognition, where there is no clear alignment data between input and output. Additionally, CTC plays an important role in gap management, by converting raw predictions into meaningful sentences by managing the gaps between lip movements and transitions between letters.[9]
+
+## 8.2 Loss Function
+The biggest challenge in lip reading is that it is impossible to know, on a millisecond basis, which lip movement corresponds to which letter. CTC Loss is used to overcome this problem.
+
+CTC Loss function does not require a predefined time alignment between the images in the video and the text labels. It automatically tolerates changes in speech rate whether it is  fast or slow, enabling the model to learn end-to-end. Unlike standard cross-entropy, CTC Loss enables end-to-end training of the model without requiring pre-aligned data. By calculating the probability of all possible sequences that can be derived from the visual input, it makes the model resilient to variations in speech rate and pause durations commonly seen in “real-world” YouTube videos. 
+
+## 8.3 Optimization and Learning Rate Strategy
+To minimize errors and achieve the highest accuracy during the model's training process, the Adam (Adaptive Moment Estimation) optimization algorithm was chosen. The Adam algorithm utilizes both RMSprop and Momentum techniques to individually and automatically optimize learning rates for each parameter throughout model training.[10] Its efficient use of memory and compatibility with complex models on large datasets provide a significant advantage, especially when processing noisy data from natural environments such as YouTube. This allows the model to undergo a more balanced and faster learning process on a large and diverse data pool.
+
+To make this process smarter, the ReduceLROnPlateau strategy has been integrated in addition to the Adam algorithm. Since lip reading data is quite complex, the model can sometimes reach a “plateau” stage where learning stalls. This strategy continuously monitors the model's error rate (validation loss) and automatically reduces the learning rate when performance improvement stalls for a certain period. [11] This reduction in speed allows the model to work more meticulously by taking smaller steps. Thus, the model learns to distinguish micro-differences between very similar lip movements more accurately, escaping local minima traps and achieving the highest success rate.
+
+# 9. Training and Inference Strategy
+## 9.1 Training Strategy and Dataset Integration
+The training process progresses in stages to enable the model to acquire both general and language-specific skills:
+
+* **Stepwise Pre-training & Fine-tuning:** In the first stage, the model is trained on large-scale English datasets such as the GRID Corpus and LRW to learn general lip morphology and temporal movement patterns. After acquiring this general skill, it undergoes a fine-tuning process using a Turkish dataset collected from YouTube and automatically labeled with Whisper. This strategy allows the model to quickly adapt to the phonetic structure and agglutinative language features specific to Turkish.
+
+* **Data Standardization (Batching & Padding):** Since videos obtained from the YouTube platform vary in length, the “Frame Alignment & Padding” step is applied. This process ensures efficient model training by bringing all visual data into a uniform structure of the same length.
+
+* **Robustness and Generalization (Data Augmentation):** Various interventions are made to the images during training to increase the model's robustness against different camera angles, lighting changes, and speaker diversity in real-world conditions. This aims to ensure that the model performs well not only under specific conditions but also against all variations in natural environments.
+
+* **Performance Monitoring (Validation):** To prevent the risk of overfitting during the training process, the model's success is monitored using a validation set at the end of each epoch (training step). This monitoring ensures that the model does not memorize data and that the learning process progresses healthily.
+
+## 9.2 Inference Path and Real-Time Operation
+The system has a workflow capable of processing both uploaded videos and real-time images from the camera:
+
+* **Visual Preprocessing:** Face detection is performed on each frame, and only the lip region (ROI) is cropped to remove noise.
+* **Feature Extraction:** 3D CNN converts spatial and temporal changes in lip movements into numerical data.
+* **Sequence Processing:** LSTM/GRU layers analyze this data to resolve long-term connections between movements.
+* **Final Output:** The CTC decoder combines the highest probability character sequence to display the real-time text result to the user.
+
 
 # 10. Implementation and Evaluation Setup
 ## 10.1 Planned Implementation Environment
@@ -214,3 +251,10 @@ In this context, it is planned to use the Word Error Rate (WER) and Character Er
 “Combining Residual Networks with LSTMs for Lipreading,” Proc. Interspeech 2017, pp. (paper), 2017.
 
 [8] T. Stafylakis and G. Tzimiropoulos, “Combining Residual Networks with LSTMs for Lipreading,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition Workshops (CVPRW)*, 2017
+
+[9]GeeksforGeeks, “Connectionist Temporal Classification,” GeeksforGeeks, 23 Temmuz 2025. [Online]. Available: https://www.geeksforgeeks.org/nlp/connectionist-temporal-classification/. [Accessed: Dec. 21, 2025].
+
+[10]GeeksforGeeks, “What is Adam Optimizer?,” GeeksforGeeks, 04 Ekim 2025. [Online]. Available: https://www.geeksforgeeks.org/deep-learning/adam-optimizer/. [Accessed: Dec. 21, 2025].
+
+[11]GeeksforGeeks, “Adjusting Learning Rate of a Neural Network in PyTorch,” GeeksforGeeks, 22 Ocak 2021. [Online]. Available: https://www.geeksforgeeks.org/deep-learning/adjusting-learning-rate-of-a-neural-network-in-pytorch/. [Accessed: Dec. 21, 2025].
+
