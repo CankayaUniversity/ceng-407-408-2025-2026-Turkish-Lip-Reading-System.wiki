@@ -122,6 +122,66 @@ Studies in the literature show that 3D convolutional layers can effectively enco
 In the proposed system, the 3D CNN module takes video clips consisting of sequential frames of fixed length as input. Each clip consists of images belonging to the lip region detected in the preprocessing stage. The input data is represented in a multidimensional tensor structure containing time, height, width, and channel dimensions.
 The temporal window length is determined to cover a meaningful portion of lip movements without creating unnecessary computational load. This approach aims to capture short-term speech dynamics while preserving the model's generalizability.
 
+# 6. Temporal Modeling with LSTM
+Lip reading is inherently a sequence modeling problem, as individual video frames do not provide sufficient information to infer speech content. The semantic meaning of an utterance emerges from the temporal evolution of lip movements, including opening–closing patterns, articulation speed, and co-articulation effects between adjacent phonemes. Consequently, static frame-based models are insufficient for capturing the dynamics required for accurate visual speech recognition.
+
+To model these temporal dependencies, the spatio-temporal features extracted by the 3D CNN are fed into Long Short-Term Memory (LSTM) layers. LSTMs are specifically designed to handle sequential data and are capable of retaining relevant historical information over long time spans through gated memory mechanisms. This property makes them particularly suitable for lip reading tasks, where visual cues must be interpreted in a broader temporal context.
+## 6.1 Temporal Modeling of Lip Movements
+In the Turkish language, phoneme-to-viseme mappings frequently result in visually similar lip configurations for acoustically different sounds. This phenomenon introduces significant visual ambiguity when relying solely on instantaneous spatial features. For example, several consonant and vowel combinations produce nearly indistinguishable lip shapes in isolation, making frame-level classification unreliable.
+
+LSTM networks address this challenge by modeling motion patterns and temporal transitions rather than isolated visual states. By maintaining a memory of past frames through input, forget, and output gates, the LSTM learns how lip shapes evolve over time and how specific motion trajectories correspond to linguistic units in Turkish.
+
+The sequential feature vectors produced by the 3D CNN are provided as input to the LSTM, where each time step represents a compact spatio-temporal description of the lip region. Through this process, the LSTM captures:
+
+* temporal dependencies between consecutive articulatory movements,
+
+* co-articulation effects across phonemes,
+
+* long-range contextual information necessary for disambiguating visually similar visemes.
+
+
+As a result, the model can distinguish between utterances that are visually ambiguous at the frame level but separable when temporal context is considered.
+
+##6.2 Handling Variable-Length Sequences
+In natural speech, utterance duration varies significantly due to differences in speaking rate, word length, sentence complexity, and individual articulation styles. This variability is particularly pronounced in Turkish because of its agglutinative structure, which allows long words to be formed by attaching multiple suffixes to a root.
+
+To accommodate this variability, the proposed system supports variable-length input sequences. Video sequences are either padded to a predefined maximum length or processed using masking mechanisms that prevent padded time steps from contributing to the learning process. This ensures that:
+* the model does not learn from artificial or non-informative frames,
+
+* temporal dependencies are learned only from valid visual information,
+
+* the system remains robust to real-world variations in speech duration.
+
+This design choice enhances generalization and allows the model to operate effectively on unconstrained video data. [8]
+
+# 7. Hybrid 3D CNN–LSTM Architecture
+The proposed system employs a hybrid 3D CNN–LSTM architecture that integrates spatial, short-term temporal, and long-term temporal modeling within a single unified framework. 
+This architecture is specifically designed to address the complex spatio-temporal nature of visual speech signals.
+## 7.1 CNN–LSTM Integration
+The 3D CNN component functions as a spatio-temporal feature extractor, applying three-dimensional convolutional filters across spatial dimensions and short temporal windows. This enables the network to capture fine-grained visual details such as lip contours, mouth opening patterns, and local motion dynamics between adjacent frames.
+
+The output of the 3D CNN is a sequence of high-level feature representations that preserve temporal ordering. These features are reshaped and passed to the LSTM layers, which model long-range temporal dependencies across the entire utterance.
+This clear separation of roles allows:
+
+* CNNs to focus on extracting robust local visual and motion features,
+
+* LSTMs to focus on modeling the global temporal structure of speech and capturing contextual dependencies across time.
+
+By decoupling local feature extraction from long-term sequence modeling, the architecture achieves both representational richness and temporal coherence.
+## 7.2 End-to-End Learning Framework
+The entire hybrid architecture is trained jointly in an end-to-end learning framework, from raw video input to final prediction. This approach eliminates the need for hand-crafted features and allows the network to automatically learn representations that are optimally suited for Turkish lip reading.
+
+End-to-end training enables:
+
+* adaptation to language-specific articulation patterns,
+
+* joint optimization of spatial and temporal components,
+
+* improved robustness to speaker and environmental variability.
+
+Previous studies have demonstrated that hybrid architectures combining CNNs and recurrent networks outperform standalone CNN-only or RNN-only models, particularly in sentence-level visual speech recognition tasks. Building on these findings, the proposed 3D CNN–LSTM architecture provides a powerful and flexible solution for modeling the complex visual speech dynamics of the Turkish language.
+
+
 # 10. Implementation and Evaluation Setup
 ## 10.1 Planned Implementation Environment
 This lip reading system to be developed as part of this final project is planned to be implemented using the Python programming language. For the implementation of the deep learning-based model architecture, it is anticipated that a modern deep learning framework (e.g., TensorFlow or PyTorch) widely preferred in the literature will be utilized. Such frameworks provide the modular and flexible development environment required for 3D convolutional neural networks and recurrent neural network-based structures.
@@ -152,3 +212,5 @@ In this context, it is planned to use the Word Error Rate (WER) and Character Er
 
 [7] T. Stafylakis and G. Tzimiropoulos,
 “Combining Residual Networks with LSTMs for Lipreading,” Proc. Interspeech 2017, pp. (paper), 2017.
+
+[8] T. Stafylakis and G. Tzimiropoulos, “Combining Residual Networks with LSTMs for Lipreading,” in *Proc. IEEE Conf. Computer Vision and Pattern Recognition Workshops (CVPRW)*, 2017
