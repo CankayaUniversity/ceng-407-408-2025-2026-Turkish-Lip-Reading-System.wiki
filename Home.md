@@ -23,3 +23,5 @@ Dr.Instr.Serdar Arslan
 * [Literature Review & Related Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Literature-&-Related-Work)
 
 * [Dataset Description & Preprocessing](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Dataset-Description-&-Preprocessing)
+
+* [Methodology](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Methodology)
