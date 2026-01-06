@@ -28,3 +28,7 @@ Dr.Instr.Serdar Arslan
 
 * [CENG 407 Project Report](https://github.com/user-attachments/files/24410247/CENG407_ProjectReport.pdf)
 
+* [Turkish Lip Reading System Presentation](https://github.com/user-attachments/files/24459872/Turkish.Lip.Reading.System-4.pptx)
+
+
+
