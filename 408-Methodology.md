@@ -118,6 +118,7 @@ Studies in the literature show that 3D convolutional layers can effectively enco
 To handle the variable lengths of the original videos from both our proprietary 150-participant dataset and YouTube sources, we implement a Padding Mask mechanism within the Transformer's self-attention layers[10]. Since shorter videos are extended via zero-padding to reach a uniform tensor shape, it is crucial that the model does not treat these artificial frames as meaningful speech data.
 * **Mechanism:** The padding mask assigns a value of negative infinity to the attention scores of the padded time steps before the Softmax operation.
 * **Effect:** This forces the attention weights of those frames to zero, effectively "blinding" the model to the padding.
+
 By utilizing these masks, the Transformer focuses its computational resources and "attention" exclusively on the actual lip movements, ensuring that the final high-dimensional feature space represents genuine spatiotemporal dynamics for robust word-level classification.
 
 # 6. Output Design, Loss Function and Optimization
