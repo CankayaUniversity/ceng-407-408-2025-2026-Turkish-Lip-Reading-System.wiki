@@ -146,7 +146,107 @@ The final stage of the output pipeline involves a Linguistic Refinement layer to
 
 By incorporating this LLM-based refinement, the system moves beyond simple pattern recognition, ensuring that the final output is not only accurate at the word level but also linguistically reliable for real-world applications.
 
+# 7. Training and Inference Strategy
+## 7.1. Training Strategy and Dataset Integration
+The training process is structured to enable the model to acquire both general visual speech
+patterns and specific Turkish linguistic features through a multi-stage approach:
+* **Stepwise Fine-Tuning and Domain Adaptation:** The model is initially exposed to
+large-scale datasets to learn general lip morphology and temporal movement
+patterns. Following this, a specialized fine-tuning process is conducted using our
+proprietary dataset of approximately 150 participants and a separate
+YouTube-sourced dataset. This strategy allows the Transformer to adapt its
+self-attention weights to the specific phonetic structures and vowel harmony of the
+Turkish language.
+* **Data Standardization (Batching & Masking):** Since videos from YouTube and our
+controlled recordings vary in length, a uniform temporal window is applied. Unlike
+traditional padding, our Transformer-based training utilizes padding masks to ensure
+that the attention mechanism ignores non-speech frames, leading to more efficient
+and accurate gradient updates.
+* **Robustness and Generalization (Data Augmentation):** To ensure the model
+performs reliably under diverse conditions, data augmentation techniques—such as
+random cropping, horizontal flipping, and brightness adjustments—are applied. This
+is particularly crucial for maintaining high accuracy when transitioning from the
+controlled environment of our 150-person dataset to the unpredictable conditions of
+YouTube videos.
+* **Performance Monitoring (Validation):** To prevent overfitting, the model’s success is
+monitored using separate validation sets for each data source. This ensures that the
+Transformer generalizes well across both the 55-word vocabulary and the more
+complex character-based sequences without memorizing the training samples.
+## 7.2. Inference Path and Comparative Operation
+The system is designed with a streamlined workflow capable of processing video inputs in
+real-time through the following stages:
+* **Visual Preprocessing:** Using MediaPipe, the system performs real-time face
+detection and isolates the lip region (ROI). This ensures that only the relevant
+spatiotemporal data is passed to the model, effectively removing environmental
+noise.
+* **Transformer-Based Feature Processing:** The extracted visual features are
+augmented with Positional Encodings and processed through the Transformer
+Encoder. The self-attention mechanism analyzes the entire sequence to resolve the
+global context of the lip movements.
+* **Comparative Decoding (Final Output):** The inference path supports two distinct
+outputs based on our experimental methodology:
+    1. **Word-Level Path:** The features are passed through a Softmax layer to
+directly predict one of the target words with the highest probability.
+    2. **Character-Based Path:** For sequences requiring granular decoding, a CTC
+Decoder is utilized to combine the highest probability character sequences
+into meaningful text.
 
+By maintaining this dual-inference capability, the system provides a robust framework for
+evaluating the trade-offs between holistic word recognition and character-level flexibility in
+Turkish visual speech recognition.
+# 8. Implementation and Evaluation Setup
+## 8.1. Planned Implementation Environment
+The lip reading system developed as part of this graduation project is implemented using the
+Python programming language, leveraging its extensive ecosystem for artificial intelligence
+and computer vision. For the development of the model architecture, a modern deep
+learning framework—specifically PyTorch or TensorFlow—is utilized. These frameworks
+provide the necessary modularity and flexibility to build complex Transformer-based
+structures and integrate the MediaPipe library for high-performance facial landmark
+detection.
+Considering the high computational cost of processing video-based inputs and the
+memory-intensive nature of the Self-Attention mechanism, the model training and inference
+processes are conducted on GPU-supported hardware. This approach is consistent with
+state-of-the-art visual speech recognition studies and is essential for keeping training times
+within reasonable limits while maintaining the high-dimensional feature space required for
+our 150-participant proprietary dataset and YouTube data. The development environment is
+further optimized for efficiency, ensuring that the preprocessing pipeline and the Transformer
+encoder operate seamlessly across both controlled and unpredictable real-world scenarios.
+## 8.2 Planned Experimental Setup
+In order to objectively evaluate model performance, the dataset to be used will be divided
+into training, validation, and test subsets. This data splitting strategy is a widely used
+approach in the literature to measure the model's generalization ability.
+During the experimental setup phase, it is intended to ensure that speaker-specific visual
+features do not affect the evaluation results by avoiding the inclusion of samples from the
+same speaker in different data subsets. It is anticipated that the batch size and number of
+epochs to be used in the training process will be determined based on the performance on
+the validation set. Furthermore, regularization strategies such as early stopping are planned
+to be applied to prevent overfitting.[7]
+## 8.3. Planned Evaluation Metrics
+To rigorously evaluate the performance of the proposed lip reading system, a
+multi-dimensional set of quantitative metrics is utilized. Since our methodology primarily
+focuses on high-accuracy word-level recognition across two distinct test environments, the
+following metrics are implemented:
+* **Classification Accuracy & F1-Score:** For the primary task involving the 55 target
+Turkish words, standard Accuracy is supplemented with Precision, Recall, and the
+F1-Score. These metrics are essential for identifying potential confusion between
+visually similar words (homophenes) and ensuring the model performs consistently
+across our proprietary dataset of approximately 150 participants. The F1-score, in
+particular, provides a balanced view of the model's ability to correctly identify each
+word class without being biased by sample distribution.[12]
+* **Word Error Rate (WER):** As the standard error-based metric in visual speech
+recognition literature, WER is utilized to evaluate the holistic recognition of word
+sequences. This allows us to benchmark our system against existing state-of-the-art
+studies and provides a clear indicator of the model's performance in "real-world"
+scenarios, such as the YouTube-sourced data, where temporal alignment and word
+transitions are critical.
+* **Confusion Matrix:** A confusion matrix is planned to visualize the classification
+performance across the proprietary dataset. This tool will allow for a detailed analysis
+of which specific Turkish words are most frequently confused by the Transformer
+model, offering insights into the visual similarities of certain visemes.
+
+By combining these metrics, the evaluation process covers both the statistical success of the
+Transformer-based architecture and its practical reliability in distinguishing complex
+spatiotemporal patterns within the Turkish language.
 
 ## References
 [1] C. Sheng et al., “Deep Learning for Visual Speech Analysis: A Survey,” arXiv e-prints, 2024, Art. no. arXiv:2205.10839v2.
