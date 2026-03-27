@@ -64,3 +64,37 @@ determine which architecture provides the best balance of accuracy, inference sp
 robustness. The final selection will be based on performance metrics obtained from both the 
 controlled 55-word dataset and the diverse YT-sourced data. 
 
+# 3. Data Representation and Input Design
+In this study, lip reading problems were addressed using video data obtained during speech. Since lip movements contain both spatial and temporal information, the input data was prepared to include both dimensions.
+## 3.1 Video Format
+Video-based data was used as model input. Each video consists of short clips showing the face from the front during speech. The videos were processed by normalizing them to a fixed frame rate (25 or 30 FPS). This frame rate was chosen as it is sufficient to capture rapid lip movements while avoiding redundant temporal information. This reduced inconsistencies in the time axis and enabled the model to learn movements between consecutive frames more accurately.
+Each video has been treated as a sequence of consecutive frames and represented in color (RGB) or grayscale format. Grayscale format has generally been preferred to reduce computational cost and focus on the lip region.
+## 3.2. Temporal Window and Sequence Alignment
+In visual speech recognition, meaningful lip movements occur within a specific time interval. For our word-level classification task involving 55 specific Turkish words, maintaining a consistent temporal structure is vital for the Transformer's attention mechanism:
+* **Fixed-Length Sequences**:Every video segment is normalized to a fixed number of frames. Longer recordings from both our proprietary dataset and YT-sourced data are cropped at a maximum frame threshold.
+* **Padding and Masking**: Shorter sequences are padded with zero-padding to reach the required length. Unlike recurrent models, our Transformer-based approach utilizes padding masks to ensure that the self-attention mechanism ignores these padded time steps during training and inference.
+* **Temporal Consistency**: This fixed-length approach allows for efficient mini-batch processing while ensuring the model learns the specific duration and transition patterns of the 55 target words.
+## 3.3. Input Tensor Structure and Positional Encoding
+Following the preprocessing and feature extraction stages, the input is represented as a multidimensional tensor. The input tensor is organized with a batch dimension, resulting in a shape of (B, T, H, W, C);
+* **B**: Batch size,
+* **T**: Time dimension (number of frames per word),
+* **H & W**: Height and Width of the cropped lip region,
+* **C**: Number of channels (3 for RGB, providing rich visual features).
+
+In our current methodology, this tensor is processed through a visual frontend to extract spatiotemporal features. These features are then augmented with Positional Encodings before being fed into the Transformer Encoder. This is a critical step because, unlike LSTMs, Transformers process all frames in parallel; positional encodings provide the model with the necessary information regarding the chronological order of the lip movements. The final output is then mapped to one of the 55 word-level classes via a Softmax layer.
+
+
+
+# 4. Preprocessing Pipeline
+To prevent noise, background complexity, and variability in facial positions from hindering the learning process, a multi-stage preprocessing pipeline has been designed for both YouTube-sourced data and our proprietary dataset of approximately 150 participants. This pipeline normalizes diverse lighting and camera angles from the YouTube videos while ensuring a standardized scale for our 55-word vocabulary recordings. Crucially, these datasets are not merged; they are maintained as distinct test environments to separately evaluate the model's performance in both controlled laboratory conditions and unpredictable real-world scenarios. By transforming these heterogeneous sources into a unified format, the system enables the Transformer model to focus exclusively on the temporal dynamics of lip movements across both domains.
+
+# 4.1. Face and Lip Detection
+In the first stage of our pipeline, face and lip detection are performed on each video frame to isolate the speech-relevant regions. We utilize MediaPipe for this purpose, as it provides a highly robust and efficient deep learning-based solution for real-time facial landmark detection[9]. Unlike traditional detectors, MediaPipe allows for the precise identification of 468 3D facial landmarks, ensuring reliable tracking across consecutive frames even under varying illumination or pose changes. Following face detection, the lip region is specifically localized by referencing the coordinates of the lip contours. This landmark-based approach is applied to both the YouTube data and our proprietary dataset of approximately 150 participants to maintain temporal coherence[1],[5].
+## 4.2. ROI (Region of Interest) Extraction and Scaling
+Using the detected lip coordinates, the mouth region is cropped as the ROI for each frame. This process ensures that background noise and facial areas unrelated to speech are eliminated, allowing the model to focus solely on lip movements. All ROI images are resized to a fixed resolution (e.g., 64×64 or 112×112) to standardize the input dimensions. Maintaining a consistent ROI across frames helps the model prioritize motion patterns over positional changes, while the selected resolutions preserve sufficient detail without exceeding computational limit [4].
+## 4.3. Normalization and Data Augmentation
+To ensure numerical stability and faster convergence during training, the cropped lip images undergo a normalization process where pixel values are scaled to the [0, 1] range or standardized using mean and standard deviation. Furthermore, data augmentation techniques are applied to improve the model's generalization and prevent overfitting. These methods—including small angular rotations, random brightness/contrast adjustments, and slight horizontal shifts—are carefully limited to preserve the natural morphological structure of Turkish lip movements.
+## 4.4. Temporal Alignment via Fixed-Length Padding
+Since video durations vary across both the YouTube data and our proprietary 150-person dataset, a Fixed-Length Padding strategy is implemented as the final preprocessing step. To meet the uniform tensor requirements of the Transformer architecture, all sequences are normalized to a specific maximum number of frames:
+* **Zero-Padding**: Shorter sequences are padded with zero-value frames to reach the target length.
+* **Temporal Cropping**: Sequences exceeding the threshold are cropped to maintain a consistent temporal window. This standardization allows for efficient mini-batch processing while ensuring that the self-attention mechanism can effectively distinguish between actual speech dynamics and the padded segments.
