@@ -142,6 +142,7 @@ To further refine the training process, the ReduceLROnPlateau strategy has been 
 The final stage of the output pipeline involves a Linguistic Refinement layer to ensure the predicted sequences are contextually and grammatically coherent. Since visual speech recognition can occasionally produce ambiguities between visually similar words (homophenes), the raw word-level predictions are passed to a Large Language Model (LLM) for post-processing[11].
 * **Contextual Correction:** The LLM analyzes the predicted word sequence as a whole, utilizing its deep understanding of Turkish syntax and semantics to correct potential misidentifications. For instance, if a predicted word does not fit the logical flow of a sentence, the LLM suggests the most probable alternative based on the surrounding context.
 * **Semantic Smoothing:** This integration transforms raw classification outputs into natural-sounding sentences, effectively bridging the gap between isolated visual features and fluent linguistic communication.
+
 By incorporating this LLM-based refinement, the system moves beyond simple pattern recognition, ensuring that the final output is not only accurate at the word level but also linguistically reliable for real-world applications.
 
 
