@@ -98,3 +98,55 @@ To ensure numerical stability and faster convergence during training, the croppe
 Since video durations vary across both the YouTube data and our proprietary 150-person dataset, a Fixed-Length Padding strategy is implemented as the final preprocessing step. To meet the uniform tensor requirements of the Transformer architecture, all sequences are normalized to a specific maximum number of frames:
 * **Zero-Padding**: Shorter sequences are padded with zero-value frames to reach the target length.
 * **Temporal Cropping**: Sequences exceeding the threshold are cropped to maintain a consistent temporal window. This standardization allows for efficient mini-batch processing while ensuring that the self-attention mechanism can effectively distinguish between actual speech dynamics and the padded segments.
+
+# 5. Sequence Modeling and Feature Integration with Transformers
+## 5.1. Motivation for Using Transformers in Lip Reading
+The fundamental challenge in visual speech recognition is that lip movements contain complex dependencies that span across both short and long time intervals. While traditional 3D CNNs are limited by their local receptive fields, the Transformer architecture excels by utilizing a Self-Attention mechanism[10]. This allows the model to capture global dependencies across the entire video sequence simultaneously. Instead of only focusing on adjacent frames, the Transformer can relate a lip movement at the beginning of a sequence to one at the end, which is a critical advantage for resolving the morphological ambiguities of the Turkish language[1],[4].
+## 5.2. Global Temporal Modeling via Self-Attention
+Unlike recurrent or convolutional models that process data in a constrained linear or local fashion, the Transformer Encoder treats the video as a set of features where every frame can "attend" to every other frame. This enables the model to:
+* **Identify Keyframes:** Automatically assign higher weights to the most informative frames, such as the peak of a viseme or specific articulatory movements.
+* **Capture Long-Range Dynamics:** Model the continuity of speech over longer sequences without the risk of vanishing gradients, ensuring that complex linguistic structures are fully captured.
+* **Parallelize Computation:** Process the entire temporal window at once, leading to more efficient training and inference compared to sequential models.
+## 5.3. Input Representation and Positional Encoding
+In the proposed system, the Transformer module receives a sequence of visual features extracted from the preprocessed lip regions. To maintain the chronological order of speech—which is inherently lost in the parallel nature of Transformers—we integrate Positional Encodings into the input embeddings[10].
+
+This ensures that the model understands the exact timing and sequence of visemes. The input structure is designed to handle both our proprietary dataset of approximately 150 participants and the YouTube-sourced data, which are maintained as distinct test environments. By applying this attention-based approach to a fixed temporal window, the system effectively maps complex spatiotemporal patterns into a high-dimensional feature space for robust word-level classification.
+
+But also along the time axis. This enables the model to directly learn short-term motion patterns such as opening, closing, rounding, and direction changes in lip movements. It is known that such spatio-temporal representations play a critical role in revealing differences at the viseme level.
+Studies in the literature show that 3D convolutional layers can effectively encode the flow of motion occurring within short time windows, and that these features form a powerful input for subsequent sequential models.
+## 5.4. Attention Masking for Padded Sequences
+To handle the variable lengths of the original videos from both our proprietary 150-participant dataset and YouTube sources, we implement a Padding Mask mechanism within the Transformer's self-attention layers[10]. Since shorter videos are extended via zero-padding to reach a uniform tensor shape, it is crucial that the model does not treat these artificial frames as meaningful speech data.
+* **Mechanism:** The padding mask assigns a value of negative infinity to the attention scores of the padded time steps before the Softmax operation.
+* **Effect:** This forces the attention weights of those frames to zero, effectively "blinding" the model to the padding.
+By utilizing these masks, the Transformer focuses its computational resources and "attention" exclusively on the actual lip movements, ensuring that the final high-dimensional feature space represents genuine spatiotemporal dynamics for robust word-level classification.
+
+## References
+[1] C. Sheng et al., “Deep Learning for Visual Speech Analysis: A Survey,” arXiv e-prints, 2024, Art. no. arXiv:2205.10839v2.
+
+[2] A. Kurniawan, S. Suyanto, Syllable-Based Indonesian Lip Reading Model, in: 2020 8th Int Conf Inf Commun Technol ICoICT 2020, 2020. https://doi.org/10.1109/ICOICT49345.2020.9166217.
+
+[3] Y. Ma and X. Sun, “Spatiotemporal Feature Enhancement for Lip-Reading: A Survey,” Appl. Sci., vol. 15, no. 8, art. no. 4142, Apr. 2025, doi: 10.3390/app15084142.
+
+[4] Y. M. Assael, B. Shillingford, S. Whiteson, and N. de Freitas,
+“LipNet: End-to-End Sentence-Level Lipreading,” arXiv preprint, arXiv:1611.01599, 2016.
+
+[5] J. S. Chung, A. Senior, O. Vinyals, and A. Zisserman,
+“Lip Reading Sentences in the Wild,” Proc. IEEE Conf. Computer Vision and Pattern Recognition (CVPR), pp. 3444–3453, 2017.
+
+[6] GeeksforGeeks, “Connectionist Temporal Classification,” GeeksforGeeks, 23 Temmuz 2025. [Online]. Available: https://www.geeksforgeeks.org/nlp/connectionist-temporal-classification/. [Accessed: Dec. 21, 2025].
+
+[7] GeeksforGeeks, “What is Adam Optimizer?,” GeeksforGeeks, 04 Ekim 2025. [Online]. Available: https://www.geeksforgeeks.org/deep-learning/adam-optimizer/. [Accessed: Dec. 21, 2025].
+
+[8] GeeksforGeeks, “Adjusting Learning Rate of a Neural Network in PyTorch,” GeeksforGeeks, 22 Ocak 2021. [Online]. Available: https://www.geeksforgeeks.org/deep-learning/adjusting-learning-rate-of-a-neural-network-in-pytorch/. [Accessed: Dec. 21, 2025].
+
+[9] C. Lugaresi et al., "MediaPipe: A Framework for Building Perception Pipelines," arXiv preprint arXiv:1906.08172, 2019.
+
+[10] A. Vaswani et al., "Attention is All You Need," Advances in Neural Information Processing Systems (NeurIPS), 2017. 
+
+[11] T. Brown et al., "Language Models are Few-Shot Learners," Advances in Neural Information Processing Systems (NeurIPS), 2020. 
+
+[12] D. M. Powers, "Evaluation: From Precision, Recall and F-Measure to ROC, Informedness, Markedness and Correlation," Journal of Machine Learning Technologies, 2011. 
+
+
+
+
