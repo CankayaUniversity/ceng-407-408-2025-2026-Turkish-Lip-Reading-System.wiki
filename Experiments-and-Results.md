@@ -226,3 +226,84 @@ The transition to joint fine-tuning resulted in a measurable performance breakth
 
  
 <img width="1069" height="550" alt="WhatsApp Image 2026-04-21 at 18 35 11" src="https://github.com/user-attachments/assets/2cd1ce18-ed00-4990-9620-ffbb7a6604a6" />
+
+# 4. Hybrid ConvNeXt + Transformer Model
+
+## 4.1. Model Architecture
+A Hybrid Spatio-Temporal Model was implemented for this system. The architecture integrates a ConvNeXt-Tiny spatial backbone with a 4-layer Transformer Encoder to process the sequential nature of lip movements.
+## 4.2. Model Selection Rationale
+* ConvNeXt-Tiny (Spatial Encoder): This modern convolutional architecture was selected to extract high-dimensional (768-dimensional) spatial features from each frame. It offers the efficiency of CNNs with the advanced performance of Vision Transformers.
+* Transformer (Temporal Encoder): Since lip reading relies on the chronological order of frames, a Transformer was implemented to capture long-range temporal dependencies. The Self-Attention mechanism allows the model to focus on critical frame transitions that define specific Turkish words.
+## 4.3. Processing Pipeline
+The system follows a streamlined pipeline, utilizing a custom-built and pre-processed dataset:
+* Data Loading: Each video has been previously converted into a sequence of 96×96 resolution mouth-centered (ROI) images.
+* Sequence Standardization: Sequences are standardized to a fixed length of 75 frames using padding or truncation.
+* Spatial Embedding: Each 96×96 frame is processed by ConvNeXt-Tiny, converting visual data into a 768-dimensional vector.
+* Temporal Processing: Positional encodings are added to these vectors, which are then processed by the Transformer layers to model the speech dynamics over time.
+* Classification: Global average pooling is applied over the temporal dimension, followed by a final dense layer predicting one of the 55 Turkish word classes.
+## 4.4. Training Stage 1: Frozen Backbone Initialization
+During the initial phase of training, a "Frozen Backbone" strategy was implemented to establish a stable learning foundation.
+Methodology: For the first 5 epochs, the ConvNeXt-Tiny spatial backbone was frozen (requires_grad = False). Only the Transformer layers and the final classification head were trained.
+* Purpose: This protected the sophisticated pre-trained weights of the ConvNeXt model from being corrupted by initially high error gradients.
+* Effect: The model successfully focused on learning the temporal "rhythm" and sequence patterns of lip movements, creating a solid baseline before high-precision spatial tuning.
+## 4.5. Training Stage 2: Strategic Refinement (Full Fine-Tuning)
+Once stabilization was achieved, the training flow was manually intervened to initiate a deep Refinement phase.
+Methodology (Unfreezing): All model parameters were set to trainable, allowing the ConvNeXt backbone to shift from general object recognition to a specialized understanding of Turkish lip morphology (visemes).
+Advanced Custom Augmentation:
+* Random Rotation (5°): Simulates natural head tilts and perspective shifts.
+* Color Jitter (Brightness/Contrast/Saturation): Simulates real-world environmental variability in lighting conditions.
+* Gaussian Blur (p=0.3): Accounts for hardware and movement-related imperfections (camera focus loss, motion blur).
+* No Horizontal Flipping: A critical design choice — in Turkish lip reading, the direction and asymmetrical nature of certain phonetic movements are vital. Flipping would create visually impossible visemes.
+## 4.6. Evaluation Metrics
+The evaluation process utilized a comprehensive set of metrics:
+* Precision & Recall: Measures the model's exactness and completeness, helping identify if the model is biased toward certain common words.
+* F1-Score: Selected as the primary balancing metric, especially important for the 55-class classification.
+* Top-K Accuracy (Top-1, 2, 3, 5): Provides a better understanding of the model's performance given the inherent ambiguity of lip reading.
+* Validation & Test Accuracy: Monitored to track generalization and ensure the refined model was not overfitting.
+## 4.7. Experimental Results and Analysis
+### 4.7.1. Global Performance Metrics: The 57.15% Macro F1-score confirms that the refinement process successfully taught the model to distinguish between classes with varying sample frequencies, ensuring high discriminative power across the entire dataset.
+<meta charset="utf-8"><b style="font-weight:normal;" id="docs-internal-guid-614ce969-7fff-8a5a-4758-fc75a0e966c9"><div dir="ltr" style="margin-left:0pt;" align="left">
+  | Metric | Score
+-- | -- | --
+  | Top-1 Accuracy | 55.66% (0.56)
+  | Macro Average F1-Score | 57.15% (0.57)
+  | Weighted Average F1-Score | 56.00%
+
+</div></b>
+
+## 4.7.2. Validation Accuracy
+The validation accuracy graph illustrates a significant performance surge during the strategic refinement phase, reaching a new record of 61.21%.
+## 4.7.3 Top-K Accuracy and User Experience
+In visual speech recognition, Top-K metrics are often more representative of system utility than Top-1 accuracy alone:
+* Top-2 Accuracy: 70.77%
+* Top-3 Accuracy: 78.36%
+* Top-5 Accuracy: 84.74%
+The 84.74% Top-5 accuracy indicates that for almost 85% of the test samples, the correct word was included in the model's top 5 suggestions, making the system highly viable as an assistive technology.
+
+### 4.7.4 Class-Specific Analysis and Success Cases
+The system performs exceptionally well on words with clear morphological structures:
+Top Performers:
+* "İstiyorum": Perfect Precision of 1.00 and F1-score of 0.83
+* "Bekliyorum": Very high Precision of 0.95 and F1-score of 0.86
+* "Açmak": Precision of 0.94 and F1-score of 0.75
+* "Yardımcı": Precision of 0.94 and F1-score of 0.81
+High-Consistency Classes: Words like "Buzdolabı" (F1: 0.78), "Doktor" (F1: 0.82), and "Şimdi" (F1: 0.78) maintain high scores across diverse conversational topics.
+
+### 4.7.5 Qualitative Case Study: Top-5 Prediction Analysis
+By examining the Top-5 prediction lists for words like Postane, Aşağı, İstiyorum, Bebek, and Domates:
+* High-Certainty Success (İstiyorum & Bebek): "İstiyorum" is identified with 80.90% confidence, and "Bebek" with 59.54%. The significant probability gap between the first and second candidates proves that the model has learned highly distinct spatio-temporal "signatures" for these words.
+* Sequential Reliability (Postane & Aşağı): The target word is successfully ranked within the Top-5. Even when the visual cues are subtle (such as the soft vowel transitions in "Aşağı"), the Transformer Encoder effectively utilizes sequence timing to keep the correct word as a high-probability candidate.
+* The Viseme Conflict (Domates vs. Fener): The word "Domates" was predicted as "Fener" with 62.55% confidence. However, "Domates" remains in the Top-5 list. This confirms the model correctly identifies the viseme group but requires the Top-5 safety net due to near-identical visual phonetics.
+
+## 4.7.6  Inference Analysis on Random Samples
+To evaluate real-world performance, an inference test was conducted on randomly selected video samples from the test set. In this specific trial, the system successfully identified 5 out of 10 samples correctly, achieving a 50.00% Top-1 accuracy for this randomized batch.
+
+## 4.7.7 Viseme Analysis and Error Patterns (Confusion Matrix)
+The errors made by the model are not random but are deeply linked to the concept of visemes — different phonemes that look identical when spoken.
+* Confusion Matrix Insights: Clusters of confusion are visible between phonetically different but visually similar groups (e.g., the B-P-M or D-N-T groups).
+## 4.7.8 Conclusion of the Refinement Impact
+The manual transition from the Frozen stabilization phase to the Strategic Refinement phase transformed the system into a specialized Turkish lip-reading expert. The 57.15% Macro F1 and 84.74% Top-5 Accuracy prove that the Hybrid ConvNeXt-Transformer model is a robust architecture capable of overcoming the significant challenges of visual-only speech 
+
+
+
+
