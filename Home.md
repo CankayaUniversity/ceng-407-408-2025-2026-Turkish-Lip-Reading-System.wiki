@@ -30,7 +30,9 @@ Dr.Instr.Serdar Arslan
 
 * [CENG 407 Presentation](https://github.com/user-attachments/files/24459957/Turkish.Lip.Reading.System.pptx)
 
-* [Experiments & Results](url)
+* [Experiments & Results](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Experiments-and-Results)
+
+
 
 
 
