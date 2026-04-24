@@ -304,6 +304,40 @@ The errors made by the model are not random but are deeply linked to the concept
 ## 4.7.8 Conclusion of the Refinement Impact
 The manual transition from the Frozen stabilization phase to the Strategic Refinement phase transformed the system into a specialized Turkish lip-reading expert. The 57.15% Macro F1 and 84.74% Top-5 Accuracy prove that the Hybrid ConvNeXt-Transformer model is a robust architecture capable of overcoming the significant challenges of visual-only speech 
 
+## 5. ViViT Model
+### 5.1. Model Selection
+In this study, a hybrid Video Vision Transformer (ViViT) architecture was adopted for the lip-reading task. The model utilizes a vit_small_patch16_224 backbone as the spatial feature extractor, coupled with a custom TransformerEncoder designed to capture temporal dynamics.
+
+The selection of a ViT-based model was motivated by its superior capability to capture global contextual information compared to standard 2D CNNs. Lip-reading is inherently a sequential task where the temporal relationship between phonemes determines the meaning. This hybrid structure allows the model to effectively map spatio-temporal features to word-level classifications by leveraging pre-trained spatial representations and learning dependencies across frames via the transformer encoder.
+
+### 5.2. Processing Pipeline
+The data pipeline was engineered as an end-to-end framework to minimize latency and ensure consistency:
+* Preprocessing: All input videos were standardized to a fixed frame rate of 25 FPS. Frames were converted to grayscale (in_chans=1) and resized to 224 × 224 pixels to align with the ViT backbone requirements.
+* Sequential Alignment: Sequences were fixed to a length of 50 frames. Videos shorter than this duration were padded with zeros, while longer sequences were centered and cropped.
+* Feature Extraction: Each frame is processed through the ViT backbone, generating a latent feature vector representation.
+* Temporal Encoding: These vectors are passed through a three-layer TransformerEncoder (nhead=6, d_model=384) to model the temporal progression of lip movements.
+* Classification: The output of the temporal encoder is globally averaged and passed to a linear classification head for final label prediction.
+
+
+### 5.3. Training Strategy: Augmentation and Fine-Tuning
+To enhance model robustness and prevent overfitting, the following strategies were implemented:
+* Data Augmentation: Techniques including random brightness adjustments and slight affine rotations were applied during training via the LipReadingDataset class. These simulate real-world variability in lighting and head positioning.
+* Fine-Tuning: The ViT backbone, originally pre-trained on ImageNet, was fine-tuned for the lip-reading domain. By utilizing pre-trained weights, the model leverages established spatial patterns while adapting to the fine-grained, dynamic features necessary for identifying specific speech movements. This transfer learning approach significantly accelerated convergence compared to training from scratch.
+
+### 5.4. Evaluation Framework
+The performance of the model was evaluated using Precision, Recall, F1-Score, and overall Accuracy.
+* Precision and Recall were prioritized to diagnose specific class failures, indicating whether the model was over-predicting specific labels or missing instances entirely.
+* F1-Score was utilized as the primary harmonic metric to ensure a balance between Precision and Recall.
+* Confusion Matrix Analysis: The confusion matrix was visualized to identify systematic errors and determine which phonetic classes were most frequently misclassified.
+
+## Conclusion
+This study presented a comprehensive evaluation of five deep learning architectures for Turkish word-level lip reading on a 55-class visual speech dataset. The experimental results demonstrate that hybrid architectures combining convolutional feature extractors with Transformer-based temporal encoders achieve the strongest performance. In particular, the 3D CNN + Conformer model attained the highest validation accuracy of 80.67% and an F1-score of 80.81%, establishing it as the most effective architecture for this task.
+
+The ResNet18 + 3D CNN + Transformer model achieved a SOTA validation accuracy of 49.70%, demonstrating competitive performance despite the increased complexity introduced by the dual-stream design. The DINOv2 (ViT-Small) model, leveraging large-scale self-supervised pre-training, reached 40.51% validation accuracy after a two-phase joint fine-tuning strategy, highlighting the potential of foundation models for lip reading tasks. The Hybrid ConvNeXt + Transformer model achieved a 61.21% validation accuracy and an 84.74% Top-5 accuracy, proving the value of modern convolutional backbones combined with Transformer temporal modeling. Finally, the ViViT model attained a 45.43% validation accuracy, demonstrating the applicability of video-oriented Vision Transformers for this problem.
+
+Across all models, a recurring challenge is the visual ambiguity of homophenes — phonemes that are visually identical despite being acoustically distinct. Future work should investigate multi-modal fusion approaches incorporating audio signals, larger and more diverse Turkish lip reading datasets, and the integration of language model decoders to resolve phonetic ambiguity at the word and sentence level. The findings of this study provide a strong baseline for Turkish visual speech recognition research and lay the groundwork for real-world assistive communication systems.
+
+
 
 
 
