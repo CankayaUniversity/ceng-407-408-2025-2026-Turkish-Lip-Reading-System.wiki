@@ -218,7 +218,9 @@ The transition to joint fine-tuning resulted in a measurable performance breakth
 - **Recall@5:** A score of **69.13%** was achieved, confirming that the correct word is identified within the top five candidates in the vast majority of cases
 
 **Phase 1 Results:**
- 
+
+ <img width="1045" height="468" alt="WhatsApp Image 2026-04-24 at 13 32 56" src="https://github.com/user-attachments/assets/1ff06d1a-1dd4-41cd-b69d-01ced1fb0865" />
+
  
 **Phase 2 Results:**
 
