@@ -92,3 +92,71 @@ Suggested Enhancements:
 
 - Data Diversification: Introduce varying lighting conditions and profile angles to test robustness of MediaPipe-based ROI extraction.
 - Language Modeling: Integrating a CTC (Connectionist Temporal Classification) loss or a language model decoder could further improve results for continuous speech tasks.
+
+# 2. ResNet18 + 3D CNN + Transformer Model
+
+## 2.1. Model Architecture: LipReadingModel (Transformer-Based)
+The model is built on two parallel feature extraction streams:
+* **RGB Stream (ResNet-18):** A pretrained ResNet-18 (ImageNet weights) with its classification head removed produces a 512-dimensional spatial feature per frame. Weights were frozen during the initial training phase and fine-tuned at a very low LR during training.
+* **Motion Stream (MotionCNN):** A lightweight 3-layer CNN operating on inter-frame difference images produces a 64-dimensional motion feature per frame.
+
+Features from both streams are combined using learnable weights (w1, w2, softmax-normalized) and projected into a shared 256-dimensional embedding. A Positional Encoding + 3-layer Transformer Encoder then models temporal dependencies across the sequence. Finally, masked mean pooling produces a fixed-size representation passed to the classifier.
+
+## 2.2. Architecture Rationale
+* **Dual-stream design:** Lip movements encode both shape (RGB) and dynamic change; the design learns from both sources independently.
+* **Transformer over GRU:** Better access to long-range dependencies, parallel computation, and correct handling of variable-length sequences.
+* **Staged fine-tuning of ResNet-18:** The backbone was initially frozen so the Transformer and projection layers could converge first. In V2, ResNet weights were unlocked at a very small LR, preserving general-purpose ImageNet representations while allowing task-specific adaptation.
+
+## 2.3. Training Pipeline
+1.  **Raw video** → **Face/lip crop**
+2.  **LipReadingDataset**
+3.  **Augmentation**
+4.  **ResNet-18 + MotionCNN**
+5.  **Spatial + Motion projection**
+6.  **Weighted fusion** ($w_1 \cdot \text{spatial} + w_2 \cdot \text{motion}$)
+7.  **Positional encoding + Transformer Encoder**
+8.  **Masked mean pooling** → Classifier
+9.  **CrossEntropyLoss** (label_smoothing=0.2)
+
+* **Optimizer:** AdamW with per-group learning rates (RGB stream: 5e-6, others: 5e-4)
+* **Scheduler:** ReduceLROnPlateau (mode: max, patience: 5, factor: 0.5)
+* **Mixed Precision:** `torch.amp.autocast` + `GradScaler` for speed and memory efficiency
+* **Gradient Clipping:** `max_norm=1.0` to prevent exploding gradients
+
+> **Note on Final LR:** The SOTA result (49.70%) was achieved at LR = 1.00e-06 (Epoch 46/50). By this point the scheduler had reduced the learning rate to its minimum effective value, meaning the model had largely converged and was making only very fine-grained weight updates. This is a sign of a well-trained model nearing its capacity ceiling under the current data and architecture constraints.
+
+## 2.4. Data Augmentation
+All augmentations are applied only to the training set; val/test data remains clean.
+
+| Technique | Parameters | Purpose |
+| :--- | :--- | :--- |
+| **ColorJitter** | brightness=0.4, contrast=0.3, saturation=0.2 | Robustness to lighting and color variation |
+| **RandomAffine** | translate=4%, scale=96–104%, no rotation | Slight position shift; rotation excluded |
+| **Spatial Cutout** | 10–20px square zeroed (p=0.7) | Resilience to partial occlusions |
+| **Temporal Dropout** | 4–8 consecutive frames zeroed (p=0.7) | Robustness to frame drops and blinking |
+| **Gaussian Noise** | σ = 0.03 | Generalization against small pixel-level noise |
+| **Label Smoothing** | 0.2 | Prevents overconfidence, improves calibration |
+
+## 2.5. Performance Summary (SOTA: Epoch 46)
+
+![Model Performance Metrics](
+<img width="493" height="173" alt="Screenshot 2026-04-24 214019" src="https://github.com/user-attachments/assets/7e1ac520-89e1-404f-81ce-a77d8369d937" />
+)
+**Figure 3:** Quantitative performance metrics evaluated at the point of optimal convergence (Epoch 46). The model demonstrates strong generalization without severe overfitting, evidenced by a Top-3 accuracy of 68.33% and a high macro-precision of 0.6297, indicating a high level of confidence in positive predictions despite the high variance of the speaker-independent dataset.
+
+![Confusion Matrix]()
+**Figure 4:** Confusion matrix of the optimal Transformer-based model evaluated on the 55-class speaker-independent validation set, achieving a Top-1 accuracy of 49.70%. The prominent diagonal highlights the model's robust visual feature extraction capabilities, whereas the off-diagonal clusters accurately reflect the inherent challenges of visual speech recognition, primarily driven by visually indistinguishable phonemes (homophenes).
+
+### Class Performance Analysis
+* **Best-performing classes:**
+    * **mumya** (F1: 0.86)
+    * **oyuncak, susadım, teşekkürler** (F1: 0.74 each)
+* **Most challenging classes:**
+    * **bitti** (F1: 0.17) — visually ambiguous, short articulation
+    * **merhaba** (F1: 0.26) — confused with similar lip patterns
+    * **yemek** (F1: 0.26) — high phonetic similarity to other words
+
+The confusion matrix demonstrates a distinct diagonal trend, confirming the model's ability to successfully extract and classify visual features across 55 speaker-independent classes (Top-1: 49.70%, Top-3: 68.33%).
+
+* **Distinct Articulations (High Performance):** These words possess longer phonetic durations and distinct visual cues (e.g., strong lip rounding or closure), allowing the Transformer to capture temporal dynamics effectively.
+* **The Homophene Problem (Challenges):** Off-diagonal misclassifications are not random but stem from the inherent "homophene" limitation of lip reading. Words like "bitti" suffer from very short articulation times, while "merhaba" and "yemek" share high visual similarity with other words, leading to lower recall rates.
