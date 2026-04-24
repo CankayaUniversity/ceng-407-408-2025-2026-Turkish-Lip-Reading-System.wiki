@@ -160,3 +160,67 @@ The confusion matrix demonstrates a distinct diagonal trend, confirming the mode
 
 * **Distinct Articulations (High Performance):** These words possess longer phonetic durations and distinct visual cues (e.g., strong lip rounding or closure), allowing the Transformer to capture temporal dynamics effectively.
 * **The Homophene Problem (Challenges):** Off-diagonal misclassifications are not random but stem from the inherent "homophene" limitation of lip reading. Words like "bitti" suffer from very short articulation times, while "merhaba" and "yemek" share high visual similarity with other words, leading to lower recall rates.
+
+
+## 3. DINOv2 (ViT-Small) Model
+ 
+### 3.1. Model Selection and Rationale
+ 
+The **DINOv2 (ViT-Small)** architecture was selected as the core visual backbone for this project.
+ 
+- **Semantic Depth:** DINOv2 was chosen for its robust pre-training on massive datasets via self-supervised learning, enabling the extraction of rich semantic features and fine-grained visual details.
+- **Task Suitability:** This architecture is considered ideal for lip-reading tasks, where distinguishing subtle visual cues (visemes) is critical for performance.
+- **Efficiency:** The vit_small_patch14 variant was utilized to maintain an optimal balance between high-performance feature extraction and manageable VRAM consumption within a 15 GB limit.
+### 3.2. Methodology and Training Pipeline
+ 
+A **Two-Phase Joint Training** strategy was implemented to overcome the performance plateau observed with strictly frozen features.
+ 
+#### 3.2.1. Phase 1: Temporal Head Initialization
+ 
+- The DINOv2 backbone was kept **frozen** to preserve pre-trained spatial knowledge.
+- Training was restricted to the **Temporal Head**, a Transformer-based sequence processor, using pre-extracted .pt features.
+- This phase established a rapid temporal baseline without significant computational overhead.
+- Phase 1 trained for 39 epochs.
+#### 3.2.2. Phase 2: Joint Fine-Tuning
+ 
+- The final **4 blocks** of the DINOv2 backbone were unfrozen (p2_unfreeze_n: 4) and trained jointly with the Temporal Head.
+- Videos were processed directly from .npz files, allowing the backbone to adapt its spatial perception specifically to Turkish phonemes and dynamic lip movements.
+- Phase 2 trained for 8 epochs.
+### 3.3. Fine-Tuning and Optimization Strategy
+ 
+A specialized protocol was followed to address the performance bottleneck identified in initial experiments.
+ 
+- **Block-Specific Unfreezing:** To prevent the degradation of robust DINOv2 features, only the final layers of the Vision Transformer (ViT) were set to a trainable state.
+- **Differential Learning Rates:** Architectural stability was maintained by assigning a very low learning rate (**5e-7**) to the backbone and a relatively higher rate (**1e-5**) to the Temporal Head.
+- **Joint Optimization:** Simultaneous optimization of the spatial extractor and temporal Transformer allowed the model to refine its focus on the lip region in coordination with sequence modeling.
+### 3.4. Architectural Configuration
+ 
+The final model integrates a high-performance visual backbone with a sequence-modeling head:
+ 
+- **Backbone:** vit_small_patch14_dinov2 with an embedding dimension of **384**
+- **Temporal Head:** A Transformer architecture with a model dimension of **384** and **4 attention heads**
+- **Depth:** Consists of **4 Transformer layers** with a feedforward network dimension of **1024**
+- **Dropout:** A **0.3 dropout rate** was implemented within the Transformer layers to ensure robust feature learning
+### 3.5. Hyperparameters and Implementation Details
+ 
+- **Batch Configuration:** Training utilized a batch size of **64**
+- **Optimization:** The **AdamW** optimizer was used with an initial learning rate of **3e-5** and weight decay of **1e-4**
+- **Scheduling:** A ReduceLROnPlateau scheduler was employed (factor: **0.5**, patience: **5 epochs**)
+- **Duration:** Training was scheduled for **50 epochs** with **early stopping** after 10 epochs of stagnation
+- **Efficiency:** Frames were processed in extract_chunk blocks of **8** to optimize memory usage
+- **Regularization:** A **label smoothing factor of 0.1** was applied
+### 3.6. Performance Evaluation
+ 
+The transition to joint fine-tuning resulted in a measurable performance breakthrough:
+ 
+- **Accuracy:** Validation accuracy increased from a plateau of ~24% to **40.51%**
+- **Loss:** Validation loss was reduced from 3.68 to **2.77**, indicating significantly higher model confidence
+- **Recall@5:** A score of **69.13%** was achieved, confirming that the correct word is identified within the top five candidates in the vast majority of cases
+
+**Phase 1 Results:**
+ 
+ 
+**Phase 2 Results:**
+
+ 
+<img width="1069" height="550" alt="WhatsApp Image 2026-04-21 at 18 35 11" src="https://github.com/user-attachments/assets/2cd1ce18-ed00-4990-9620-ffbb7a6604a6" />
