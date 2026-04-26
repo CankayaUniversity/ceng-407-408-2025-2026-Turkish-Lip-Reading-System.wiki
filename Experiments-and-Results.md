@@ -54,14 +54,16 @@ Classification: Masked Temporal Pooling ensures the model ignores padded frames 
 ### 1.3 Diagnostic Analysis: Confusion Matrix Evaluation
 
 The overall performance of the 3D CNN + Conformer model is visually validated through the provided Confusion Matrix for the 55 Turkish words.
-[text](
-<img width="792" height="618" alt="image" src="https://github.com/user-attachments/assets/eb29cef5-ce73-4d7e-bc0a-2b700721d8ba" />
-)
+
+
+![Confusion Matrix](https://github.com/user-attachments/assets/eb29cef5-ce73-4d7e-bc0a-2b700721d8ba)
 
 Figure 1: [Confusion Matrix of the model]
-[text](
-<img width="291" height="115" alt="image" src="https://github.com/user-attachments/assets/6db2dde0-7034-478f-8dba-e973c3ac5c08" />
-)
+
+
+![image](https://github.com/user-attachments/assets/6db2dde0-7034-478f-8dba-e973c3ac5c08)
+
+
 Figure 2: [Screenshot of the last epoch]
 
 #### 1.3.1 Key Observations from the Matrix
