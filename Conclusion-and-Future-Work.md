@@ -15,3 +15,23 @@ This research provides several key contributions to the field of Turkish visual 
 **● Comparative Model Benchmarking:** Conducted an extensive analysis of various state-of-the-art architectures, including ViViT, DINOv2, ConvNeXt and 3DCNN+ResNet+Transformer establishing a performance baseline for Turkish lip reading.
  
 **● Strategic Refinement Methodology:** Demonstrated the efficacy of a two-stage training protocol—initial stabilization with frozen backbones followed by strategic refinement—which enabled a performance breakthrough reaching a record 61.21% validation accuracy in specific test cases. 
+
+## 3. Lessons Learned 
+
+Several technical insights were gained throughout the experimental process: 
+
+**● Spatio-Temporal Dynamics:** Standard 2D CNNs are insufficient as they treat 
+frames as static entities; 3D kernels are essential to capture the meaning stored in 
+the transitions between frames. 
+
+**● The Homophene Challenge:** The primary limitation of the system remains the 
+homophene problem, where visually identical lip patterns (such as those starting 
+with labial consonants like /b/) cause phonetic confusion. 
+
+**● Word Length Sensitivity:** Long, visually distinct words like "herhangi" or "buzdolabı" 
+yield higher accuracy, whereas short words with fewer frames like "ve" or "şey" 
+exhibit more scattered predictions. 
+
+**● Fine-Tuning Stability:** Initial training requires freezing spatial backbones to prevent 
+high error gradients from corrupting pre-trained visual knowledge, followed by 
+low-learning-rate fine-tuning to adapt to specific Turkish visemes.
