@@ -40,3 +40,6 @@ The 3D CNN + Conformer model requires significant computational power to run, wh
 
 ### 4.3. Deployment Outlook
 The 84.74% Top-5 accuracy of the best hybrid model indicates that the system is already viable as an assistive communication tool — where presenting the top candidate list to the user is an acceptable interaction mode. For fully automated pipelines, further integration with a language model decoder and expanded training data remain the primary prerequisites for production-grade deployment. 
+
+# 5. Conclusion 
+This study demonstrates that hybrid spatio-temporal architectures are well-suited for Turkish lip reading, with the 3D CNN + Conformer model setting the performance benchmark at 80.67% validation accuracy. Remaining challenges are rooted in viseme ambiguity, limited speaker diversity, and the absence of linguistic context — all of which are tractable with targeted data and architectural improvements. Ethical deployment requires consent-driven access controls and ongoing fairness evaluation across speaker demographics. 
