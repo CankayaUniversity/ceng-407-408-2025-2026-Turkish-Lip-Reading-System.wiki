@@ -1,0 +1,5 @@
+# Discussion Turkish Lip Reading System  
+## 1. Interpretation of Results 
+Among the five architectures evaluated, the 3D CNN + Conformer model achieved the highest validation accuracy (80.67%) and F1 score (80.81%), establishing it as the clear best-performing approach. Its strength lies in the synergy between 3D convolutions — which capture local spatio-temporal lip motion simultaneously — and the Conformer block, which models long-range temporal dependencies via Multi-Head Self-Attention. Masked temporal pooling further prevents padded frames from interfering with classification. 
+
+The Hybrid ConvNeXt + Transformer reached 61.21% validation accuracy with a strong Top-5 score of 84.74%, but showed a large gap between training (96.44%) and validation accuracy, indicating overfitting. The ResNet18 + 3D CNN + Transformer dual-stream model suffered from a similar generalization gap (50.91% val vs. 84.36% train). DINOv2 and ViViT models yielded the lowest Top-1 results, though DINOv2's Recall@5 of 69.13% confirms the potential of self-supervised pre-training when paired with a capable temporal head. 
