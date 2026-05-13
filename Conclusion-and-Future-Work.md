@@ -3,3 +3,15 @@
 The comprehensive evaluation of the Turkish Lip Reading System confirms that the 3D CNN + Conformer architecture is the most effective solution for visual-only speech recognition. 
 
 This model achieved a peak performance with an 80.81% F1-score and 80.67% validation accuracy, significantly outperforming other tested benchmarks. The success of this approach lies in its ability to balance the physics of lip movement through spatial-temporal feature extraction with the grammar of speech through long-range dependency modeling. The diagnostic analysis proves that the system has moved beyond simple pattern matching to learn complex spatio-temporal semantics across a 55-word Turkish vocabulary. 
+
+## 2. Contributions 
+This research provides several key contributions to the field of Turkish visual speech recognition: 
+**● Proprietary Dataset Development:** Successfully curated a comprehensive, self-recorded dataset consisting of over 11,000 video samples. This dataset includes 55 distinct Turkish words recorded with 3 repetitions by 74 unique participants, ensuring a speaker-independent foundation for the model. 
+
+**● Hybrid Architecture Design:** Developed a sophisticated pipeline that integrates 3D CNN-based spatial-temporal frontends with Conformer-based temporal encoders to capture both local micro-motions and global context. 
+
+**● Localized Preprocessing Pipeline:** Implemented a specialized data loading framework that utilizes standardized 96x96 resolution mouth-centered region-of-interest (ROI) images to ensure consistency across variable inputs. 
+
+**● Comparative Model Benchmarking:** Conducted an extensive analysis of various state-of-the-art architectures, including ViViT, DINOv2, ConvNeXt and 3DCNN+ResNet+Transformer establishing a performance baseline for Turkish lip reading.
+ 
+**● Strategic Refinement Methodology:** Demonstrated the efficacy of a two-stage training protocol—initial stabilization with frozen backbones followed by strategic refinement—which enabled a performance breakthrough reaching a record 61.21% validation accuracy in specific test cases. 
