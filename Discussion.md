@@ -1,4 +1,4 @@
-# Discussion Turkish Lip Reading System  
+# Discussion 
 ## 1. Interpretation of Results 
 Among the five architectures evaluated, the 3D CNN + Conformer model achieved the highest validation accuracy (80.67%) and F1 score (80.81%), establishing it as the clear best-performing approach. Its strength lies in the synergy between 3D convolutions — which capture local spatio-temporal lip motion simultaneously — and the Conformer block, which models long-range temporal dependencies via Multi-Head Self-Attention. Masked temporal pooling further prevents padded frames from interfering with classification. 
 
