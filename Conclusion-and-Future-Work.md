@@ -35,3 +35,13 @@ exhibit more scattered predictions.
 **● Fine-Tuning Stability:** Initial training requires freezing spatial backbones to prevent 
 high error gradients from corrupting pre-trained visual knowledge, followed by 
 low-learning-rate fine-tuning to adapt to specific Turkish visemes.
+
+## 4. Applications
+
+The high accuracy and robustness of the refined model suggest several practical applications:
+
+- **Assistive Communication:** The system is highly viable as a communication tool for individuals with hearing or speech impairments.
+
+- **Predictive Text Tools:** With a 84.74% Top-5 accuracy, the model can be integrated into mobile interfaces to provide real-time word suggestions for Turkish speakers.
+
+- **Environmental Robustness:** Through advanced augmentations like color jitter and blur, the system is designed to maintain reliability in varying lighting conditions and hardware-related imperfections.
