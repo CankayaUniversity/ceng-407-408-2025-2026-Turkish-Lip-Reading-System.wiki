@@ -24,10 +24,10 @@ The Hybrid ConvNeXt + Transformer reached 61.21% validation accuracy with a stro
 
 - Overfitting tendency: Despite augmentation strategies, high train-validation accuracy gaps persist in several models, suggesting regularization headroom remains underutilized.
 
-# 3. Ethical Concerns 
+## 3. Ethical Concerns 
 Lip reading systems pose significant privacy risks, as they can infer speech content from video without audio capture. This enables potential misuse including covert surveillance in public spaces, unauthorized extraction of speech from broadcast footage, or generating unverified transcripts attributed to public figures. Deployment must therefore be restricted to contexts with explicit user consent, robust access control, and clear disclosure policies. Demographic bias is also a concern: training on a homogeneous speaker pool may yield systematically lower accuracy for underrepresented groups, potentially disadvantaging non-native Turkish speakers or people with atypical articulation patterns. Fairness audits across diverse speaker demographics should be conducted before any real-world deployment. To mitigate privacy risks, we have implemented a rigorous protocol by obtaining signed informed consent forms from all participants. Furthermore, the dataset is stored in a de-identified format where only the lip regions have been cropped and preserved, ensuring that full facial identities are not retained in our records. 
 
-# 4. Scalability 
+## 4. Scalability 
 ### 4.1. Computational Requirements 
 The 3D CNN + Conformer model requires significant computational power to run, which means it cannot realistically be deployed on standard laptops or mobile devices in real time. During development, cloud-based GPU resources were used to handle the training workload. For wider deployment, renting GPU instances from cloud providers such as Google Colab, AWS, or Azure would be a practical and cost-effective solution, as it avoids the need to invest in dedicated hardware. 
 
@@ -41,5 +41,5 @@ The 3D CNN + Conformer model requires significant computational power to run, wh
 ### 4.3. Deployment Outlook
 The 84.74% Top-5 accuracy of the best hybrid model indicates that the system is already viable as an assistive communication tool — where presenting the top candidate list to the user is an acceptable interaction mode. For fully automated pipelines, further integration with a language model decoder and expanded training data remain the primary prerequisites for production-grade deployment. 
 
-# 5. Conclusion 
+## 5. Conclusion 
 This study demonstrates that hybrid spatio-temporal architectures are well-suited for Turkish lip reading, with the 3D CNN + Conformer model setting the performance benchmark at 80.67% validation accuracy. Remaining challenges are rooted in viseme ambiguity, limited speaker diversity, and the absence of linguistic context — all of which are tractable with targeted data and architectural improvements. Ethical deployment requires consent-driven access controls and ongoing fairness evaluation across speaker demographics. 
