@@ -1,1 +1,1 @@
-[Projectposter.pdf](https://github.com/user-attachments/files/27747423/Projectposter.pdf)
+[TurkishLipReadingSystemPoster.pdf](https://github.com/user-attachments/files/27747423/Projectposter.pdf)
