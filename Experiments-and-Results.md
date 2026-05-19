@@ -9,7 +9,7 @@ The following sections present the experimental setup, architectural details, tr
 | Name of The Model | F1 Score | Validation Accuracy | Train Accuracy | Precision | Recall |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | **3DCNN + Conformer** | 80.81% | 80.67% | 83.13% | 83.26% | 80.67% |
-| **ResNet18 + 3DCNN + Transformer** | 51.17% | 49.70% | 80.51% | 62.97% | 49.70% |
+| **ResNet18 + 3DCNN + Transformer** | 52.70% | 50.91% | 84.36% | 64.17% | 50.91% |
 | **DinoV2 Small Patch 14** | 37.32% | 40.51% | 80.08% | 34.83% | 69.13% |
 | **ViVit** | 38.00% | 45.43% | 80.50% | 48.00% | 37.00% |
 | **Hybrid ConvNeXt + Transformer** | 57.15% | 61.21% | 96.44% | 64.00% | 56.00% |
@@ -102,7 +102,7 @@ The model is built on two parallel feature extraction streams:
 * **RGB Stream (ResNet-18):** A pretrained ResNet-18 (ImageNet weights) with its classification head removed produces a 512-dimensional spatial feature per frame. Weights were frozen during the initial training phase and fine-tuned at a very low LR during training.
 * **Motion Stream (MotionCNN):** A lightweight 3-layer CNN operating on inter-frame difference images produces a 64-dimensional motion feature per frame.
 
-Features from both streams are combined using learnable weights (w1, w2, softmax-normalized) and projected into a shared 256-dimensional embedding. A Positional Encoding + 3-layer Transformer Encoder then models temporal dependencies across the sequence. Finally, masked mean pooling produces a fixed-size representation passed to the classifier.
+Features from both streams are combined using learnable weights (w1, w2, softmax-normalized) and projected into a shared 256-dimensional embedding. A Positional Encoding + 2-layer Transformer Encoder then models temporal dependencies across the sequence. Finally, masked mean pooling produces a fixed-size representation passed to the classifier.
 
 ## 2.2. Architecture Rationale
 * **Dual-stream design:** Lip movements encode both shape (RGB) and dynamic change; the design learns from both sources independently.
@@ -125,8 +125,6 @@ Features from both streams are combined using learnable weights (w1, w2, softmax
 * **Mixed Precision:** `torch.amp.autocast` + `GradScaler` for speed and memory efficiency
 * **Gradient Clipping:** `max_norm=1.0` to prevent exploding gradients
 
-> **Note on Final LR:** The SOTA result (49.70%) was achieved at LR = 1.00e-06 (Epoch 46/50). By this point the scheduler had reduced the learning rate to its minimum effective value, meaning the model had largely converged and was making only very fine-grained weight updates. This is a sign of a well-trained model nearing its capacity ceiling under the current data and architecture constraints.
-
 ## 2.4. Data Augmentation
 All augmentations are applied only to the training set; val/test data remains clean.
 
@@ -139,15 +137,15 @@ All augmentations are applied only to the training set; val/test data remains cl
 | **Gaussian Noise** | σ = 0.03 | Generalization against small pixel-level noise |
 | **Label Smoothing** | 0.2 | Prevents overconfidence, improves calibration |
 
-## 2.5. Performance Summary (SOTA: Epoch 46)
+## 2.5. Performance Summary (Epoch 70)
 
-![Model Performance Metrics](
-<img width="493" height="173" alt="Screenshot 2026-04-24 214019" src="https://github.com/user-attachments/assets/7e1ac520-89e1-404f-81ce-a77d8369d937" />
+![image](
+<img width="644" height="262" alt="Screenshot 2026-05-19 151937" src="https://github.com/user-attachments/assets/d3a1730a-148d-4c5f-881f-282922d20240" />
 )
-**Figure 3:** Quantitative performance metrics evaluated at the point of optimal convergence (Epoch 46). The model demonstrates strong generalization without severe overfitting, evidenced by a Top-3 accuracy of 68.33% and a high macro-precision of 0.6297, indicating a high level of confidence in positive predictions despite the high variance of the speaker-independent dataset.
+**Figure 3:** Quantitative performance metrics evaluated at the point of optimal convergence (Epoch 70). The model demonstrates strong generalization without severe overfitting, evidenced by a Top-3 accuracy of 70.15% and a macro-precision of 0.6417, indicating a high level of confidence in positive predictions despite the high variance of the speaker-independent dataset.
 
-![Confusion Matrix]()
-**Figure 4:** Confusion matrix of the optimal Transformer-based model evaluated on the 55-class speaker-independent validation set, achieving a Top-1 accuracy of 49.70%. The prominent diagonal highlights the model's robust visual feature extraction capabilities, whereas the off-diagonal clusters accurately reflect the inherent challenges of visual speech recognition, primarily driven by visually indistinguishable phonemes (homophenes).
+![image](<img width="1533" height="1382" alt="image" src="https://github.com/user-attachments/assets/601cad24-d264-4609-9ad5-cb64b54644b6" />)
+**Figure 4:** Confusion matrix of the optimal Transformer-based model evaluated on the 55-class speaker-independent validation set, achieving a Top-1 accuracy of 50.91%. The prominent diagonal highlights the model's robust visual feature extraction capabilities, whereas the off-diagonal clusters accurately reflect the inherent challenges of visual speech recognition, primarily driven by visually indistinguishable phonemes (homophenes). 
 
 ### Class Performance Analysis
 * **Best-performing classes:**
@@ -158,10 +156,25 @@ All augmentations are applied only to the training set; val/test data remains cl
     * **merhaba** (F1: 0.26) — confused with similar lip patterns
     * **yemek** (F1: 0.26) — high phonetic similarity to other words
 
-The confusion matrix demonstrates a distinct diagonal trend, confirming the model's ability to successfully extract and classify visual features across 55 speaker-independent classes (Top-1: 49.70%, Top-3: 68.33%).
+Best-performing classes:
 
-* **Distinct Articulations (High Performance):** These words possess longer phonetic durations and distinct visual cues (e.g., strong lip rounding or closure), allowing the Transformer to capture temporal dynamics effectively.
-* **The Homophene Problem (Challenges):** Off-diagonal misclassifications are not random but stem from the inherent "homophene" limitation of lip reading. Words like "bitti" suffer from very short articulation times, while "merhaba" and "yemek" share high visual similarity with other words, leading to lower recall rates.
+* **elbise** (F1: 0.82)
+* **susadım** (F1: 0.82)
+* **mumya** (F1: 0.78)
+
+Most challenging classes:
+
+* **merhaba** (F1: 0.18) — confused with similar lip patterns, low precision
+* **bitti** (F1: 0.27) — visually ambiguous, short articulation
+* **ve** (F1: 0.29) — brief phonetic nature, prone to transition overlaps
+
+The confusion matrix demonstrates a distinct diagonal trend, confirming the model's ability to successfully extract and classify visual features across 55 speaker-independent classes (Top-1: 50.91%, Top-3: 70.15%).
+
+* **Distinct Articulations (High Performance):** The model achieved exceptional accuracy on words like "elbise" (F1: 0.82), "susadım" (F1: 0.82), and "mumya" (F1: 0.78). These words possess longer phonetic durations and distinct visual cues (e.g., strong lip rounding or clear bilabial closure), allowing the Transformer to capture temporal dynamics effectively.
+* **The Homophene Problem (Challenges):** Off-diagonal misclassifications are not random but stem from the inherent "homophene" limitation of lip reading. Words like "merhaba" (F1: 0.18) suffer from severe visual similarity to other words, while "bitti" (F1: 0.27) and "ve" (F1: 0.29) suffer from very short articulation times, leading to lower recall or precision rates.
+
+>**Note on Final LR and Optimization Dynamics:** The SOTA result (50.91%) was achieved at LR = 2.50e-06 during Epoch 70/70. This prolonged training allowed the model to undergo continuous, incremental optimization, where the network sequentially refined its learned spatial and temporal representations instead of destabilizing. By progressively building upon the weights consolidated in previous epochs, the dual-stream feature extractors and the Transformer Encoder achieved highly granular convergence, marking the true capacity ceiling of the current architecture. 
+
 
 
 ## 3. DINOv2 (ViT-Small) Model
