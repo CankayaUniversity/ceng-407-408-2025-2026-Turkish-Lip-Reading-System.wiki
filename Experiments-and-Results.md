@@ -234,13 +234,13 @@ The transition to joint fine-tuning resulted in a measurable performance breakth
 
 **Phase 1 Results:**
 
- <img width="1045" height="468" alt="WhatsApp Image 2026-04-24 at 13 32 56" src="https://github.com/user-attachments/assets/1ff06d1a-1dd4-41cd-b69d-01ced1fb0865" />
 
  
 **Phase 2 Results:**
+ <img width="1045" height="468" alt="WhatsApp Image 2026-04-24 at 13 32 56" src="https://github.com/user-attachments/assets/1ff06d1a-1dd4-41cd-b69d-01ced1fb0865" />
 
+<img width="1029" height="437" alt="Ekran görüntüsü 2026-04-24 133303" src="https://github.com/user-attachments/assets/d59b47d3-7c63-4932-b23b-9e74f1e105ca" />
  
-<img width="1069" height="550" alt="WhatsApp Image 2026-04-21 at 18 35 11" src="https://github.com/user-attachments/assets/2cd1ce18-ed00-4990-9620-ffbb7a6604a6" />
 
 # 4. Hybrid ConvNeXt + Transformer Model
 
