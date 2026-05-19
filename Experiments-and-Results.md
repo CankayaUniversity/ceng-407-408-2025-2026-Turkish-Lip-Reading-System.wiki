@@ -232,12 +232,13 @@ All augmentations are applied only to the training set; val/test data remains cl
 
 ## 2.5. Performance Summary (Epoch 70)
 
-![image](
-<img width="644" height="262" alt="Screenshot 2026-05-19 151937" src="https://github.com/user-attachments/assets/d3a1730a-148d-4c5f-881f-282922d20240" />
-)
+
+<img width="644" height="262" alt="Screenshot 2026-05-19 151937" src="https://github.com/user-attachments/assets/d5d40c66-bd4d-4916-9a30-f3851e62bee5" />
+
 **Figure 3:** Quantitative performance metrics evaluated at the point of optimal convergence (Epoch 70). The model demonstrates strong generalization without severe overfitting, evidenced by a Top-3 accuracy of 70.15% and a macro-precision of 0.6417, indicating a high level of confidence in positive predictions despite the high variance of the speaker-independent dataset.
 
-![image](<img width="1533" height="1382" alt="image" src="https://github.com/user-attachments/assets/601cad24-d264-4609-9ad5-cb64b54644b6" />)
+<img width="750" height="600" alt="indir" src="https://github.com/user-attachments/assets/57bd1797-d839-4119-b3af-93dce301bdde" />
+
 **Figure 4:** Confusion matrix of the optimal Transformer-based model evaluated on the 55-class speaker-independent validation set, achieving a Top-1 accuracy of 50.91%. The prominent diagonal highlights the model's robust visual feature extraction capabilities, whereas the off-diagonal clusters accurately reflect the inherent challenges of visual speech recognition, primarily driven by visually indistinguishable phonemes (homophenes). 
 
 ### Class Performance Analysis
