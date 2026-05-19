@@ -318,14 +318,29 @@ The transition to joint fine-tuning resulted in a measurable performance breakth
 - **Recall@5:** A score of **69.13%** was achieved, confirming that the correct word is identified within the top five candidates in the vast majority of cases
 
 **Phase 1 Results:**
+<img width="1251" height="527" alt="Ekran görüntüsü 2026-04-19 210117" src="https://github.com/user-attachments/assets/56408289-4f5d-48ab-8c50-2b975de8a316" />
 
+_Figure 5: Phase 1 Accuracy Results_
 
+<img width="1264" height="522" alt="Ekran görüntüsü 2026-04-19 210138" src="https://github.com/user-attachments/assets/aaf3c511-1ccd-4d2f-814c-1a74f7b30a4f" />
+
+_Figure 6: Phase 1 Loss Results_
  
 **Phase 2 Results:**
  <img width="1045" height="468" alt="WhatsApp Image 2026-04-24 at 13 32 56" src="https://github.com/user-attachments/assets/1ff06d1a-1dd4-41cd-b69d-01ced1fb0865" />
+_Figure 7: Last 4 Epochs of Phase 2 Accuracy Results_
 
 <img width="1029" height="437" alt="Ekran görüntüsü 2026-04-24 133303" src="https://github.com/user-attachments/assets/d59b47d3-7c63-4932-b23b-9e74f1e105ca" />
- 
+
+_Figure 8: The Last 4 Epochs of Phase 2 Loss Results_
+
+<img width="887" height="273" alt="Ekran görüntüsü 2026-04-24 133604" src="https://github.com/user-attachments/assets/62bbf6d6-5a95-423e-82fc-b1d5f9ab5755" />
+
+_Figure 9: The Last 4 Epochs of Phase 2_
+
+<img width="1052" height="897" alt="Ekran görüntüsü 2026-04-24 133528" src="https://github.com/user-attachments/assets/49981f43-d2db-4417-b787-aa443f116f82" />
+
+_Figure 10: Confusion Matrix_
 
 # 4. Hybrid ConvNeXt + Transformer Model
 
