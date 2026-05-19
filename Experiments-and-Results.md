@@ -179,15 +179,6 @@ These observations collectively suggest that the model is sufficiently robust fo
 
 ---
 
-### 1.4 Conclusion and Future Directions
-
-The 3D CNN + Conformer approach proves to be a highly effective solution for lip reading. The 3D CNN handles the "physics" of the movement, while the Conformer handles the "grammar" of the temporal sequence.
-
-Suggested Enhancements:
-
-- Data Diversification: Introduce varying lighting conditions and profile angles to test robustness of MediaPipe-based ROI extraction.
-- Language Modeling: Integrating a CTC (Connectionist Temporal Classification) loss or a language model decoder could further improve results for continuous speech tasks.
-
 # 2. ResNet18 + 3D CNN + Transformer Model
 
 ## 2.1. Model Architecture: LipReadingModel (Transformer-Based)
