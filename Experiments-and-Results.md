@@ -99,7 +99,7 @@ To reduce overfitting on the limited Turkish dataset, augmentation is applied **
 | Random Erasing    | 10–20 px occlusion on lip region     | Forces reliance on context |
 | Gaussian Noise    | σ = 0.02                             | Improves robustness to sensor/compression noise |
 
-This approach increases dataset diversity by approximately **8–10× without additional storage cost**.
+This approach increases dataset diversity without additional storage cost**.
 
 ---
 
