@@ -136,7 +136,7 @@ To prevent overfitting, multiple regularization techniques are combined:
   60 speakers for training, 10 for validation  
   → Ensures zero speaker overlap between splits (validated programmatically)
 
-### 1.3 Diagnostic Analysis: Confusion Matrix Evaluation
+### 2.1.3 Diagnostic Analysis: Confusion Matrix Evaluation
 
 The overall performance of the 3D CNN + Conformer model is visually validated through the provided Confusion Matrix for the 55 Turkish words.
 
@@ -151,13 +151,13 @@ Figure 1: [Confusion Matrix of the model]
 
 Figure 2: [Screenshot of the last epoch]
 
-#### 1.3.1 Key Observations from the Matrix
+##### 2.1.3.1 Key Observations from the Matrix
 
 Strong Diagonal Dominance: The matrix shows a clear, dark blue diagonal line spanning from the top-left to the bottom-right. This indicates that the vast majority of test samples were correctly classified into their respective categories, aligning with our 80.67% validation accuracy.
 
 Minimal Off-Diagonal Scatter: The areas outside the diagonal are mostly white or very light blue, signifying low misclassification rates across most word pairs. This is a strong indicator of high Precision (83.26%).
 
-#### 1.3.2 Phonetic and Visual Confusion Analysis
+##### 2.1.3.2 Phonetic and Visual Confusion Analysis
 
 Despite the high accuracy, the matrix reveals small "clusters" of confusion which provide valuable insights into the lip-reading task:
 
@@ -165,7 +165,7 @@ Viseme Similarity: Minor confusion is observed between words like "ben", "bir", 
 
 Short Word Dynamics: Words with fewer frames (e.g., "ve", "bir") show slightly more scattered predictions compared to longer, more visually distinct words like "televizyon" or "buzdolabı".
 
-### 2.1.3.3 Performance Summary
+### 2.1.4 Performance Summary
 
 It is worth noting that the train-validation accuracy gap of only **2.70 percentage points** (83.37% vs 80.67%) is a strong quantitative indicator against overfitting. In contrast, a naive baseline trained without label smoothing and with a larger architecture (d_model=512, 4 Conformer layers) achieved **90%+ training accuracy**, while validation accuracy stagnated at **65%**, which is a classic overfitting signature.
 
