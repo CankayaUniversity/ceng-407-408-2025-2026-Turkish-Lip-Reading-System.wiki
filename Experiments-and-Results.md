@@ -388,6 +388,12 @@ The evaluation process utilized a comprehensive set of metrics:
 
 ## 4.7.2. Validation Accuracy
 The validation accuracy graph illustrates a significant performance surge during the strategic refinement phase, reaching a new record of 61.21%.
+
+  <img width="748" height="48" alt="Screenshot 2026-05-28 at 01 20 03" src="https://github.com/user-attachments/assets/ff09c89f-f1a6-41e3-820b-fc51c86c6539" />
+
+  _Figure 11: [Validation Accuracy Results]_
+
+
 ## 4.7.3 Top-K Accuracy and User Experience
 In visual speech recognition, Top-K metrics are often more representative of system utility than Top-1 accuracy alone:
 * Top-2 Accuracy: 70.77%
@@ -395,33 +401,81 @@ In visual speech recognition, Top-K metrics are often more representative of sys
 * Top-5 Accuracy: 84.74%
 The 84.74% Top-5 accuracy indicates that for almost 85% of the test samples, the correct word was included in the model's top 5 suggestions, making the system highly viable as an assistive technology.
 
+  <img width="556" height="164" alt="Screenshot 2026-05-28 at 01 23 51" src="https://github.com/user-attachments/assets/72a2da0b-d021-4f31-a85b-32a7b6ee4d66" />
+
+  _Figure 12:[Top-K accuracy results for K=[1, 2, 3, 5], showing that the correct gesture is within the model's top 5 predictions 84.74% of the time.]_
+
+
+
+
 ### 4.7.4 Class-Specific Analysis and Success Cases
 The system performs exceptionally well on words with clear morphological structures:
 Top Performers:
 * "İstiyorum": Perfect Precision of 1.00 and F1-score of 0.83
+
+
 * "Bekliyorum": Very high Precision of 0.95 and F1-score of 0.86
 * "Açmak": Precision of 0.94 and F1-score of 0.75
 * "Yardımcı": Precision of 0.94 and F1-score of 0.81
 High-Consistency Classes: Words like "Buzdolabı" (F1: 0.78), "Doktor" (F1: 0.82), and "Şimdi" (F1: 0.78) maintain high scores across diverse conversational topics.
 
+  <img width="346" height="356" alt="Screenshot 2026-05-28 at 01 24 35" src="https://github.com/user-attachments/assets/28246e33-6213-4b89-9d1e-4d637139065c" />
+
+
+  _Figure 13: [Detailed classification report showing precision, recall, and F1-score for each word]_
+
+  <img width="404" height="378" alt="Screenshot 2026-05-28 at 01 26 08" src="https://github.com/user-attachments/assets/012d8362-d9d1-4e71-8590-14f916ece052" />
+
+  _Figure 14: [Detailed classification report showing precision, recall, and F1-score for each word achieving an overall macro F1-score of 57.15%.]_
+
+
 ### 4.7.5 Qualitative Case Study: Top-5 Prediction Analysis
 By examining the Top-5 prediction lists for words like Postane, Aşağı, İstiyorum, Bebek, and Domates:
-* High-Certainty Success (İstiyorum & Bebek): "İstiyorum" is identified with 80.90% confidence, and "Bebek" with 59.54%. The significant probability gap between the first and second candidates proves that the model has learned highly distinct spatio-temporal "signatures" for these words.
-* Sequential Reliability (Postane & Aşağı): The target word is successfully ranked within the Top-5. Even when the visual cues are subtle (such as the soft vowel transitions in "Aşağı"), the Transformer Encoder effectively utilizes sequence timing to keep the correct word as a high-probability candidate.
-* The Viseme Conflict (Domates vs. Fener): The word "Domates" was predicted as "Fener" with 62.55% confidence. However, "Domates" remains in the Top-5 list. This confirms the model correctly identifies the viseme group but requires the Top-5 safety net due to near-identical visual phonetics.
+* **High-Certainty Success (İstiyorum & Bebek)**: "İstiyorum" is identified with 80.90% confidence, and "Bebek" with 59.54%. The significant probability gap between the first and second candidates proves that the model has learned highly distinct spatio-temporal "signatures" for these words.
+* **Sequential Reliability (Postane & Aşağı)**: The target word is successfully ranked within the Top-5. Even when the visual cues are subtle (such as the soft vowel transitions in "Aşağı"), the Transformer Encoder effectively utilizes sequence timing to keep the correct word as a high-probability candidate.
+* **The Viseme Conflict (Domates vs. Fener)**: The word "Domates" was predicted as "Fener" with 62.55% confidence. However, "Domates" remains in the Top-5 list. This confirms the model correctly identifies the viseme group but requires the Top-5 safety net due to near-identical visual phonetics.
+
+  <img width="417" height="410" alt="Screenshot 2026-05-28 at 01 27 08" src="https://github.com/user-attachments/assets/a7c929ea-1ec5-4145-a391-ca0b26cd8700" />
+
+
+  _Figure 15: [Top-5 Prediction For 5 words]_
+
+  <img width="479" height="332" alt="Screenshot 2026-05-28 at 01 29 12" src="https://github.com/user-attachments/assets/1f055da4-64cb-4322-b123-209e8d0d77c8" />
+
+  _Figure 16:  [Top-5 Prediction For 5 words]_
+
+
+
+
+
 
 ## 4.7.6  Inference Analysis on Random Samples
 To evaluate real-world performance, an inference test was conducted on randomly selected video samples from the test set. In this specific trial, the system successfully identified 5 out of 10 samples correctly, achieving a 50.00% Top-1 accuracy for this randomized batch.
 
+  <img width="541" height="265" alt="Screenshot 2026-05-28 at 01 30 34" src="https://github.com/user-attachments/assets/3742ed76-843f-4259-ae57-06e30a14e69c" />
+
+  _Figure 17: [Examples of model predictions on random test videos, highlighting successful classifications and common misidentifications]_
+
+
+
 ## 4.7.7 Viseme Analysis and Error Patterns (Confusion Matrix)
 The errors made by the model are not random but are deeply linked to the concept of visemes — different phonemes that look identical when spoken.
-* Confusion Matrix Insights: Clusters of confusion are visible between phonetically different but visually similar groups (e.g., the B-P-M or D-N-T groups).
+
+  <img width="440" height="358" alt="Screenshot 2026-05-28 at 01 32 05" src="https://github.com/user-attachments/assets/0f2348cc-eec4-49c8-b98c-6878c0a1bc1d" />
+
+
+  _Figure 18: [Confusion Matrix]_
+
+* **Confusion Matrix Insights**: Clusters of confusion are visible between phonetically different but visually similar groups (e.g., the B-P-M or D-N-T groups).
 ## 4.7.8 Conclusion of the Refinement Impact
-The manual transition from the Frozen stabilization phase to the Strategic Refinement phase transformed the system into a specialized Turkish lip-reading expert. The 57.15% Macro F1 and 84.74% Top-5 Accuracy prove that the Hybrid ConvNeXt-Transformer model is a robust architecture capable of overcoming the significant challenges of visual-only speech 
+The manual transition from the Frozen stabilization phase to the Strategic Ref
+inement phase transformed the system into a specialized Turkish lip-reading expert. The 57.15% Macro F1 and 84.74% Top-5 Accuracy prove that the Hybrid ConvNeXt-Transformer model is a robust architecture capable of overcoming the significant challenges of visual-only speech 
 
 # 5. ViViT Model
 ## 5.1. Model Selection
 In this study, a hybrid Video Vision Transformer (ViViT) architecture was adopted for the lip-reading task. The model utilizes a vit_small_patch16_224 backbone as the spatial feature extractor, coupled with a custom TransformerEncoder designed to capture temporal dynamics.
+
+
 
 The selection of a ViT-based model was motivated by its superior capability to capture global contextual information compared to standard 2D CNNs. Lip-reading is inherently a sequential task where the temporal relationship between phonemes determines the meaning. This hybrid structure allows the model to effectively map spatio-temporal features to word-level classifications by leveraging pre-trained spatial representations and learning dependencies across frames via the transformer encoder.
 
