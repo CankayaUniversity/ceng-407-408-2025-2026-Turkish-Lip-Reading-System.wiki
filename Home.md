@@ -36,6 +36,10 @@ Dr.Instr.Serdar Arslan
 
 * [Conclusion and Future Work](https://github.com/CankayaUniversity/ceng-407-408-2025-2026-Turkish-Lip-Reading-System/wiki/Conclusion-and-Future-Work)
 
+* [CENG 408 Project Report](https://github.com/userattachments/files/28402673/CENG408ProjectReport.pdf)
+
+
+
 
 
 
