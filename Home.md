@@ -40,5 +40,4 @@ Dr.Instr.Serdar Arslan
 
 * [CENG 408 Project Report](https://github.com/user-attachments/files/28402881/CENG408_Final_Report.pdf)
 
-* [CENG 408 Presentation](https://github.com/user-attachments/files/28418572/CENG408Presentation.pdf)
 
